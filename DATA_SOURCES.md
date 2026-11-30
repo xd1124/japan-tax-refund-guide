@@ -106,3 +106,6 @@
 - 해외: Reddit JapanTravelTips 및 일반 검색. [Seria 방문 글](https://www.reddit.com/r/TabiJapan/comments/1w84nei/this_sub_told_me_to_check_out_seria_i_finally_did/)은 제도 시행 전 글이므로 제외.
 - [100엔숍 비교 안내](https://imaginarithink.com/entry/일본-100엔숍-비교-다이소-세리아-캔두-3코인즈)는 정보 안내 글로 실제 환급 후기에 포함하지 않음.
 - 제도 확인: [관광청 공식 안내](https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00019.html). 이전 제도의 구매한도·수수료를 신규 지점 데이터에 전용하지 않음.
+
+### 환급 상세 안내 로컬 검토본
+- 신청·등록 기한과 출금 기한은 별도 표시. TaxFreeOnline 및 판매점용 JPrefund 약관은 해당 범위로 한정하고, OceanRefund 180일은 기존 공식 안내 기록으로 표시. PIE VAT 지급 목표와 여행자 수령 사례는 구분. 이번 UI 수정에서는 출처 원문을 새로 검증하지 않았으며 미확인 마감일은 앱 또는 구매 건별 안내를 우선한다.

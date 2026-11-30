@@ -267,3 +267,22 @@ test("메인 검색 UI·4개 제한·동일 패널과 검색 조건 왕복 보�
   assert(d.querySelector("#home .store-empty"));
   assert.equal(d.getElementById("store-more").hidden, false);
 });
+
+
+test("환급 단계 바로가기와 업체 선택 양방향 연동", () => {
+  const { document: d, click } = boot({ hash: "#afterbuy" });
+  click('[data-shopping-stage="after"]');
+  click('[data-registration="ocean"]');
+  assert.match(d.getElementById("shopping-provider-registration").textContent, /환급 신청 기한/);
+  click('#shopping-provider-registration .refund-jump');
+  assert.equal(d.querySelector('.page.on').id, 'beforehome');
+  assert.equal(d.querySelector('[data-refund-provider="ocean"]').getAttribute('aria-pressed'), 'true');
+  assert.match(d.getElementById('beforehome-content').textContent, /180일/);
+  click('[data-refund-provider="pie"]');
+  assert.match(d.getElementById('beforehome-content').textContent, /26일/);
+  assert.match(d.getElementById('beforehome-content').textContent, /공식 안내/);
+  click('#beforehome-content .refund-jump');
+  assert.equal(d.querySelector('.page.on').id, 'afterbuy');
+  assert.equal(d.getElementById('shopping-after').hidden, false);
+  assert(d.querySelector('[data-registration="pie"]').classList.contains('active'));
+});
