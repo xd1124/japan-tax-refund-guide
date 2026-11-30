@@ -325,3 +325,10 @@
   border: 1px solid var(--border);
   border-radius: 12px;
 }
+
+.refund-detail { margin-top: 24px; }
+.refund-detail h3 { margin: 22px 0 12px; }
+.refund-review { padding: 14px 16px; margin: 10px 0; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.refund-review p { margin: 7px 0 10px; line-height: 1.7; }
+
+.refund-jump { margin-top: 16px; white-space: normal; text-align: left; }

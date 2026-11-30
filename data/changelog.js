@@ -1,6 +1,13 @@
 // Reviewed content only. Unknown values must remain null or unknown.
 export const changelogEntries = [
 {
+  "date": "2026.12.01",
+  "version": "v1.6",
+  "summary": [
+    "환급 등록과 환급 상태 안내를 여행 단계별로 정리했습니다. 업체 선택을 유지하며 신청 기한·수령 기간을 서로 바로 확인할 수 있습니다."
+  ]
+},
+{
   "date": "2026.11.26",
   "version": "v1.5.1",
   "summary": [

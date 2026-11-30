@@ -1,6 +1,7 @@
-import { element, externalLink, animatePanel } from "./dom.js?v=62079fed8885";
+import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=d0e51a959e1b";
+import { element, externalLink, animatePanel } from "./dom.js?v=d0e51a959e1b";
 
-export function initProviders(document, providers) {
+export function initProviders(document, providers, onRegistrationChange = () => {}, openReceive = () => {}) {
   const profileTabs = document.querySelector('[data-tabs="provider"]');
   const registrationTabs = document.getElementById("shopping-provider-tabs");
   const defaultKey = Object.keys(providers)[0];
@@ -77,6 +78,8 @@ export function initProviders(document, providers) {
     if (guide.note) panel.append(element(document, "p", "notice", guide.note));
     const list = element(document, "ol", "registration-steps");
     guide.steps.forEach(([title, text], index) => {
+      if (/^(출국 시 세관 확인|환급 확인|지갑에서 출금|송금 및 입금 확인|진행 상태와 입금 확인|출금 신청)$/.test(title)) return;
+      if (title === "수령 방법 등록·세관 확인") { title = "수령 방법 등록"; text = "Refund Method에서 수령 수단을 설정합니다."; }
       const item = element(document, "li");
       item.append(
         element(document, "b", "", title),
@@ -100,10 +103,21 @@ export function initProviders(document, providers) {
       list.append(item);
     });
     panel.append(list);
+    const summary = refundSummaries[key];
+    const deadline = element(document, "p", "notice", "환급 신청 기한 · " + (summary?.apply || "구매 건별 공식 안내 확인"));
+    panel.append(deadline);
+    if (refundDetails[key]?.source && ["jtax", "jprefund"].includes(key)) {
+      const [label, url] = refundDetails[key].source;
+      panel.append(externalLink(document, label + " ↗", url, "source-link"));
+    }
     const links = element(document, "div", "source-list");
     for (const [label, url] of guide.sources)
       links.append(externalLink(document, label + " ↗", url, "source-link"));
     panel.append(links);
+    const next = element(document, "button", "smallbtn refund-jump", "환급금은 언제 들어오나요? →");
+    next.type = "button";
+    next.addEventListener("click", openReceive);
+    panel.append(next);
     registrationTabs
       .querySelectorAll("button")
       .forEach((button) =>
@@ -127,9 +141,9 @@ export function initProviders(document, providers) {
   registrationTabs.addEventListener("click", (event) => {
     const key = event.target.closest("[data-registration]")?.dataset
       .registration;
-    if (key) renderRegistration(key);
+    if (key) { renderRegistration(key); onRegistrationChange(key); }
   });
   renderProfile(defaultKey);
   renderRegistration(defaultKey);
-  return { select: renderProfile };
+  return { select: renderProfile, selectRegistration: renderRegistration };
 }
