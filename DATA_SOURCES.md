@@ -109,3 +109,10 @@
 
 ### 환급 상세 안내 로컬 검토본
 - 신청·등록 기한과 출금 기한은 별도 표시. TaxFreeOnline 및 판매점용 JPrefund 약관은 해당 범위로 한정하고, OceanRefund 180일은 기존 공식 안내 기록으로 표시. PIE VAT 지급 목표와 여행자 수령 사례는 구분. 이번 UI 수정에서는 출처 원문을 새로 검증하지 않았으며 미확인 마감일은 앱 또는 구매 건별 안내를 우선한다.
+
+
+## V5 초보자 안내 (승인된 미리보기 기준)
+- V5에 포함된 공식 규정·비교표를 적용했습니다. 이번 통합에서 원문 재검증을 별도로 완료한 것으로 기록하지 않습니다. 업체별 미확인 정보·여행자 후기와 별개입니다.
+- 일본 세관: https://www.customs.go.jp/kaigairyoko/taxrefund.htm
+- 관광청 한국어 안내: https://www.mlit.go.jp/kankocho/tax-free/content/001991776.pdf
+- 국세청 개정 안내: https://www.nta.go.jp/publication/pamph/shohi/menzei/202506/pdf/0025006-106.pdf

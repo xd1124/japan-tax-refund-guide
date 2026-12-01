@@ -6,12 +6,12 @@
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="light" name="color-scheme" />
     <title>일본 세금환급 · 가이드 대시보드</title>
-    <link rel="stylesheet" href="assets/css/base.css?v=d0e51a959e1b" />
-    <link rel="stylesheet" href="assets/css/guides.css?v=d0e51a959e1b" />
-    <link rel="stylesheet" href="assets/css/stores.css?v=d0e51a959e1b" />
-    <link rel="stylesheet" href="assets/css/checklist.css?v=d0e51a959e1b" />
-    <link rel="stylesheet" href="assets/css/calculator.css?v=d0e51a959e1b" />
-    <link rel="stylesheet" href="assets/css/changelog.css?v=d0e51a959e1b" />
+    <link rel="stylesheet" href="assets/css/base.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/guides.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/stores.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/checklist.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/calculator.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/changelog.css?v=523f8e419888" />
   </head>
   <body>
     <header class="top">
@@ -54,6 +54,7 @@
             순서대로 확인하세요.
           </p>
         </div>
+        <button type="button" id="beginner-open" class="beginner-entry" aria-haspopup="dialog" aria-controls="beginner-dialog"><span><strong>일본 면세가 처음이신가요?</strong><small>바뀐 면세제도와 환급받는 방법 · 1분 가이드</small></span><span aria-hidden="true">→</span></button>
         <h2 class="dashboard-section-title">여행 단계</h2>
         <div class="grid travel-flow" aria-label="여행 단계">
           <button class="card" data-route="before">
@@ -86,7 +87,7 @@
             <div class="arrow">↗</div>
             <h2>집에 가기 전</h2>
             <p>
-              공항에서 면세품 세관 반출 확인을 마친 뒤 환급 상태를 추적하세요.
+              공항에서 구매한 물건을 가지고 출국하는지 확인받고, 환급금을 받는 방법을 알아보세요.
             </p>
             <div class="tags">
               <span class="tag">Visit Japan Web</span
@@ -338,8 +339,8 @@
         </p>
         <div class="seg" id="shopping-stage-tabs" aria-label="구매 단계">
           <button class="active" type="button" data-shopping-stage="before">
-            사기 전</button
-          ><button type="button" data-shopping-stage="after">산 후</button>
+            사기 전에 확인할 것<small>얼마 이상 사야 면세되나요?</small></button
+          ><button type="button" data-shopping-stage="after">계산 후 할 일<small>돈을 돌려받을 방법 등록</small></button>
         </div>
         <div id="shopping-before" class="shopping-stage">
           <div class="panel">
@@ -477,8 +478,8 @@
           공항 반출 확인부터 귀국 후 환급 조회까지 필요한 부분만 선택해 보세요.
         </p>
         <div class="seg" data-tabs="beforehome">
-          <button class="active" data-tab="airport">공항 세관 확인</button
-          ><button data-tab="receive">환급 상태 확인</button>
+          <button class="active" data-tab="airport">공항에서 할 일<small>짐을 부치기 전 면세 확인</small></button
+          ><button data-tab="receive">환급금 받기<small>돈은 언제, 어떻게 들어오나요?</small></button>
         </div>
         <div class="panel change" id="beforehome-content"></div>
         <div class="light">
@@ -809,7 +810,7 @@
                 </summary>
                 <img
                   class="airport-example-image"
-                  src="assets/images/airport-1.jpg?v=d0e51a959e1b"
+                  src="assets/images/airport-1.jpg?v=523f8e419888"
                   alt="Visit Japan Web 구매 내역에 초록색 체크 표시로 세관 확인 완료가 표시된 화면"
                   loading="lazy"
                 />
@@ -906,6 +907,27 @@
         </section>
       </div></template
     >
-    <script type="module" src="assets/js/app.js?v=d0e51a959e1b"></script>
+<dialog id="beginner-dialog" class="beginner-dialog" aria-labelledby="beginner-title">
+  <div class="beginner-head"><span>2026.11.01 개정 · 처음 이용하는 분을 위한 안내</span><button type="button" id="beginner-close" aria-label="가이드 닫기">×</button></div>
+  <div class="beginner-body">
+    <h2 id="beginner-title">일본 면세, 이제는 나중에 돌려받아요.</h2>
+    <p>세금을 포함해 결제하고, 일본에서 출국할 때 공항 세관 확인을 받은 뒤 세금을 돌려받는 방식으로 바뀌었어요.</p>
+    <div class="beginner-example"><p>세전 10,000엔짜리 상품이라면?</p><div><section><small>기존 방식</small><strong>10,000엔</strong><span>즉시 면세</span></section><section><small>새로운 방식</small><strong>11,000엔</strong><span>결제 후 1,000엔 환급</span></section></div><small>세율 10%, 수수료가 없는 경우의 예시</small></div>
+    <details><summary>기존 면세와 무엇이 달라졌나요?</summary><table><thead><tr><th>구분</th><th>2026년 10월까지</th><th>11월부터</th></tr></thead><tbody><tr><th>결제</th><td>즉시 면세 또는 현장 환급</td><td>세금 포함 결제</td></tr><tr><th>환급</th><td>매장에서</td><td>출국 시 확인 후</td></tr><tr><th>공항</th><td>보안검색 후 세관 확인</td><td>짐을 부치기 전 확인</td></tr><tr><th>최소 금액</th><td>세전 5,000엔</td><td>동일</td></tr><tr><th>소모품 상한</th><td>50만 엔</td><td>폐지</td></tr><tr><th>특수 포장</th><td>소모품에 필요</td><td>폐지</td></tr></tbody></table></details>
+    <h3>면세 환급, 이렇게 받으세요</h3>
+    <ol class="beginner-flow">
+      <li><span class="beginner-icon" aria-hidden="true">▣</span><div><strong>일본 면세점에서 쇼핑</strong><p>여권을 보여주고 세금이 포함된 금액을 결제하세요.</p><button type="button" data-beginner-target="shopping">면세 조건 확인 →</button> <button type="button" data-beginner-target="stores">면세 매장 검색 →</button></div></li>
+      <li><span class="beginner-icon" aria-hidden="true">▤</span><div><strong>돈을 돌려받을 방법 등록</strong><p>매장 안내에 따라 카드, 계좌 또는 환급 앱을 등록하세요. 모든 앱을 설치할 필요는 없어요.</p><button type="button" data-beginner-target="register">업체별 등록 방법 →</button></div></li>
+      <li><span class="beginner-icon" aria-hidden="true">✓</span><div><strong>출국 전 공항 세관 확인</strong><p>짐을 부치기 전에 여권으로 면세 확인을 받으세요.</p><p><b class="beginner-green">● 초록색(GREEN) · 확인 완료</b><br><b class="beginner-red">● 빨간색(RED) · 구매 물품 검사 필요</b></p><button type="button" data-beginner-target="airport">공항에서 할 일 →</button></div></li>
+      <li><span class="beginner-icon" aria-hidden="true">¥</span><div><strong>환급금 받기</strong><p>세관 확인을 마치면 매장이나 환급업체의 절차에 따라 돈을 돌려받아요.</p><button type="button" data-beginner-target="receive">돈은 언제, 어떻게 들어오나요? →</button></div></li>
+    </ol>
+    <h3>⚠ 이것만은 꼭 기억하세요</h3>
+    <ul class="beginner-rules"><li><strong>짐을 부치기 전에</strong> 세관 확인하기</li><li>구매일 다음 날부터 90일 이내 일본에서 출국하고 확인받기</li><li>같은 날, 같은 매장에서 세전 5,000엔 이상 구매하기</li><li>특수 포장은 없어졌지만 음식·화장품 등 면세 소모품을 일본에서 소비하지 않기</li><li>면세 물품은 모두 가지고 출국하기. 하나라도 없으면 같은 구매기록 전체가 환급 대상에서 제외됩니다.</li></ul>
+    <details><summary>휴대폰으로 공항 면세 확인이 가능한가요?</summary><p>나리타·하네다·간사이·주부·신치토세·후쿠오카·나하 공항의 국제선 출발 로비에서 전용 Wi-Fi에 연결하면 Visit Japan Web으로 확인할 수 있어요. 호텔에서 미리 완료하는 방식은 아니에요.</p></details>
+    <p class="beginner-source">일본 세관·국세청·관광청 공식 안내 기준<br><a href="https://www.mlit.go.jp/kankocho/tax-free/content/001991776.pdf" target="_blank" rel="noopener noreferrer">공식 한국어 안내 보기 ↗</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">일본 세관 안내 ↗</a></p>
+    <label class="beginner-opt"><input type="checkbox" id="beginner-never"> 다시 보지 않기</label><button type="button" id="beginner-done" class="beginner-done">확인했어요 · 가이드 시작하기</button>
+  </div>
+</dialog>
+    <script type="module" src="assets/js/app.js?v=523f8e419888"></script>
   </body>
 </html>

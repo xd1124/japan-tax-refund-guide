@@ -75,7 +75,7 @@ export function boot({
     },
   });
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
-  const dialog = document.getElementById("changelog-dialog");
+  for (const dialog of document.querySelectorAll("dialog")) {
   dialog.showModal = () => {
     dialog.open = true;
   };
@@ -83,6 +83,7 @@ export function boot({
     dialog.open = false;
     dialog.dispatchEvent(new domWindow.Event("close"));
   };
+  }
   const app = initApp(document, window, data);
   const input = (selector, value, type = "input") => {
     const target = document.querySelector(selector);
