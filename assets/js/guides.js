@@ -1,5 +1,5 @@
-import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=d0e51a959e1b";
-import { element, externalLink, animatePanel } from "./dom.js?v=d0e51a959e1b";
+import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=523f8e419888";
+import { element, externalLink, animatePanel } from "./dom.js?v=523f8e419888";
 
 export function initGuides(document, content, providers, onProviderChange = () => {}, openRegistration = () => {}) {
   const panel = document.getElementById("beforehome-content");
@@ -15,8 +15,8 @@ export function initGuides(document, content, providers, onProviderChange = () =
     }
     const grid = element(document, "div", "provider-grid");
     for (const [label, value] of [
-      ["출금 신청 기한", summary.withdraw],
-      ["환급 소요 기간", summary.timing + "\n(공식 안내: " + summary.officialTiming + ")"]
+      ["언제까지 돈 받기를 신청해야 하나요?", summary.withdraw],
+      ["돈은 언제 들어오나요?", summary.timing + "\n(공식 안내: " + summary.officialTiming + ")"]
     ]) {
       const row = element(document, "div", "provider-row");
       row.append(element(document, "div", "provider-label", label), element(document, "div", "provider-value", value));
@@ -130,6 +130,8 @@ export function initGuides(document, content, providers, onProviderChange = () =
   render("airport");
   return {
     showReceive: () => render("receive"),
+    showAirport: () => render("airport"),
+    showShopping: () => selectShopping("before"),
     showRegistration: () => selectShopping("after"),
     selectProvider(key) {
       if (!providers[key]) return;

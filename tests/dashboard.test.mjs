@@ -273,7 +273,7 @@ test("환급 단계 바로가기와 업체 선택 양방향 연동", () => {
   const { document: d, click } = boot({ hash: "#afterbuy" });
   click('[data-shopping-stage="after"]');
   click('[data-registration="ocean"]');
-  assert.match(d.getElementById("shopping-provider-registration").textContent, /환급 신청 기한/);
+  assert.match(d.getElementById("shopping-provider-registration").textContent, /언제까지 환급 신청을 해야 하나요\?/);
   click('#shopping-provider-registration .refund-jump');
   assert.equal(d.querySelector('.page.on').id, 'beforehome');
   assert.equal(d.querySelector('[data-refund-provider="ocean"]').getAttribute('aria-pressed'), 'true');

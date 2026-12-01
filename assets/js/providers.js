@@ -1,5 +1,5 @@
-import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=d0e51a959e1b";
-import { element, externalLink, animatePanel } from "./dom.js?v=d0e51a959e1b";
+import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=523f8e419888";
+import { element, externalLink, animatePanel } from "./dom.js?v=523f8e419888";
 
 export function initProviders(document, providers, onRegistrationChange = () => {}, openReceive = () => {}) {
   const profileTabs = document.querySelector('[data-tabs="provider"]');
@@ -104,7 +104,7 @@ export function initProviders(document, providers, onRegistrationChange = () => 
     });
     panel.append(list);
     const summary = refundSummaries[key];
-    const deadline = element(document, "p", "notice", "환급 신청 기한 · " + (summary?.apply || "구매 건별 공식 안내 확인"));
+    const deadline = element(document, "p", "notice", "언제까지 환급 신청을 해야 하나요? · " + (summary?.apply || "구매 건별 공식 안내 확인"));
     panel.append(deadline);
     if (refundDetails[key]?.source && ["jtax", "jprefund"].includes(key)) {
       const [label, url] = refundDetails[key].source;

@@ -1,16 +1,18 @@
-import { stores } from "../../data/stores.js?v=d0e51a959e1b";
-import { providers } from "../../data/providers.js?v=d0e51a959e1b";
-import { guideContent } from "../../data/guides.js?v=d0e51a959e1b";
-import { checklistItems } from "../../data/checklist.js?v=d0e51a959e1b";
-import { changelogEntries } from "../../data/changelog.js?v=d0e51a959e1b";
-import { initNavigation } from "./navigation.js?v=d0e51a959e1b";
-import { initProviders } from "./providers.js?v=d0e51a959e1b";
-import { initGuides } from "./guides.js?v=d0e51a959e1b";
-import { initChecklist } from "./checklist.js?v=d0e51a959e1b";
-import { initCalculator } from "./calculator.js?v=d0e51a959e1b";
-import { initStoreFinder } from "./stores.js?v=d0e51a959e1b";
-import { initScrollControls } from "./scroll.js?v=d0e51a959e1b";
-import { initChangelog } from "./changelog.js?v=d0e51a959e1b";
+import { stores } from "../../data/stores.js?v=523f8e419888";
+import { providers } from "../../data/providers.js?v=523f8e419888";
+import { guideContent } from "../../data/guides.js?v=523f8e419888";
+import { checklistItems } from "../../data/checklist.js?v=523f8e419888";
+import { changelogEntries } from "../../data/changelog.js?v=523f8e419888";
+import { initNavigation } from "./navigation.js?v=523f8e419888";
+import { initProviders } from "./providers.js?v=523f8e419888";
+import { initGuides } from "./guides.js?v=523f8e419888";
+import { initChecklist } from "./checklist.js?v=523f8e419888";
+import { initCalculator } from "./calculator.js?v=523f8e419888";
+import { initStoreFinder } from "./stores.js?v=523f8e419888";
+import { initScrollControls } from "./scroll.js?v=523f8e419888";
+import { initChangelog } from "./changelog.js?v=523f8e419888";
+
+import { initBeginner } from "./beginner.js?v=523f8e419888";
 
 const initialized = new WeakMap();
 export function initApp(document, window, data = {}) {
@@ -53,6 +55,7 @@ export function initApp(document, window, data = {}) {
   const app = { navigation, calculator };
   initialized.set(document, app);
   navigation.start();
+  initBeginner(document, window, storage, navigation, guideView);
   return app;
 }
 
