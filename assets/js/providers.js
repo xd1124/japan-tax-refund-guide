@@ -1,5 +1,5 @@
-import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=34e696fc3efb";
-import { element, externalLink, animatePanel } from "./dom.js?v=34e696fc3efb";
+import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=b0be581d66ce";
+import { element, externalLink, animatePanel } from "./dom.js?v=b0be581d66ce";
 
 export function initProviders(document, providers, onRegistrationChange = () => {}, openReceive = () => {}) {
   const profileTabs = document.querySelector('[data-tabs="provider"]');
