@@ -1,5 +1,5 @@
-import { renderRefundReceive } from './refund-receive.js?v=6db153478ffc';
-import { element, animatePanel } from "./dom.js?v=6db153478ffc";
+import { renderRefundReceive } from './refund-receive.js?v=34e696fc3efb';
+import { element, animatePanel } from "./dom.js?v=34e696fc3efb";
 
 export function initGuides(document, content, providers, openRegistration = () => {}) {
   const panel = document.getElementById("beforehome-content");
@@ -46,11 +46,15 @@ export function initGuides(document, content, providers, openRegistration = () =
     if (key) render(key);
   });
   document
-    .getElementById("shopping-stage-tabs")
+    .getElementById("afterbuy")
     .addEventListener("click", (event) => {
       const button = event.target.closest("[data-shopping-stage]");
       if (!button) return;
       selectShopping(button.dataset.shoppingStage);
+      if (button.id === "shopping-registration-open") {
+        document.querySelector('[data-shopping-stage="after"]').focus();
+        document.getElementById("shopping-stage-tabs").scrollIntoView({ block: "start" });
+      }
     });
   function selectShopping(stage) {
       const before = stage === "before";

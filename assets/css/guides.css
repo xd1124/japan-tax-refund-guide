@@ -131,6 +131,18 @@
   line-height: 1.5;
   margin: 8px 0;
 }
+.airport-guide .result-method-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 16px 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #28352F;
+}
+.result-method-title > span:first-child { flex-shrink: 0; }
+.result-method-title > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .airport-flow {
   list-style: none;
   padding: 0;
@@ -330,6 +342,40 @@
 .refund-detail h3 { margin: 22px 0 12px; }
 .refund-review { padding: 14px 16px; margin: 10px 0; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
 .refund-review p { margin: 7px 0 10px; line-height: 1.7; }
+
+/* Purchase thresholds and purchase-record status are separate from inspection results. */
+.purchase-answer { background: var(--tint); padding: 18px; border-radius: 12px; }
+.purchase-answer strong { display: inline-block; margin-top: 8px; color: var(--green); font-size: clamp(23px, 4vw, 32px); }
+.purchase-sum { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; margin: 16px 0; }
+.purchase-sum > div { padding: 16px 10px; border: 1px solid var(--border); border-radius: 12px; text-align: center; min-width: 0; }
+.purchase-sum small { display: block; color: var(--muted); }
+.purchase-sum strong { display: block; color: var(--green); font-size: 23px; }
+.purchase-total { background: var(--tint); }
+.record-status-list { display: grid; gap: 12px; margin: 18px 0; }
+.record-status { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; border: 1px solid var(--border); border-radius: 12px; }
+.record-status h4 { margin: 5px 0; }
+.record-status p { margin: 0; }
+.record-status b { overflow-wrap: anywhere; }
+.record-icon { display: grid; place-items: center; width: 56px; height: 56px; font-size: 42px; font-weight: 800; line-height: 1; }
+.record-icon.completed { color: var(--green); }
+.record-icon.incomplete { color: white; background: #b33232; border-radius: 50%; }
+.record-icon.expired { color: #19251e; }
+.purchase-status .airport-example-summary { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; box-sizing: border-box; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--tint); color: var(--green); cursor: pointer; list-style: none; }
+.purchase-status .airport-example-summary::-webkit-details-marker { display: none; }
+.disclosure-arrow { margin-left: auto; font-size: 24px; }
+.airport-example[open] .disclosure-arrow { transform: rotate(180deg); }
+.purchase-screen { margin: 16px 0; }
+.purchase-screen figcaption { background: var(--tint); padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+.purchase-screen .airport-example-image { width: 100%; max-width: 480px; display: block; margin: auto; }
+.calculation-help > summary { cursor: pointer; color: var(--green); font-weight: 750; min-height: 44px; padding: 8px 0; }
+#shopping-stage-tabs { scroll-margin-top: 150px; }
+@media (max-width: 520px) {
+  .purchase-sum { grid-template-columns: 1fr auto 1fr; }
+  .purchase-sum > span:nth-of-type(2) { grid-column: 1 / -1; text-align: center; }
+  .purchase-sum .purchase-total { grid-column: 1 / -1; }
+  .record-status { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .record-icon { width: 44px; height: 44px; font-size: 34px; }
+}
 
 .refund-jump { margin-top: 16px; white-space: normal; text-align: left; }
 

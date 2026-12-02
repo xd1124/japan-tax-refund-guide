@@ -602,6 +602,26 @@ a {
 .travel-flow {
   position: relative;
 }
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+.dashboard-section-heading .dashboard-section-title { margin: 0; }
+.store-heading-link {
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.store-heading-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .support-tools {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 24px;
