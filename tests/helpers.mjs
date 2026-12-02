@@ -21,6 +21,17 @@ export function boot({
   data,
 } = {}) {
   const { document, window: domWindow } = parseHTML(html);
+  // linkedom exposes select.value as read-only; emulate native single-select behavior.
+  Object.defineProperty(domWindow.HTMLSelectElement.prototype, 'value', {
+    configurable: true,
+    get() { return this.querySelector('option[selected]')?.value ?? this.querySelector('option')?.value ?? ''; },
+    set(value) {
+      for (const option of this.querySelectorAll('option')) {
+        if (option.value === value) option.setAttribute('selected', '');
+        else option.removeAttribute('selected');
+      }
+    },
+  });
   const events = new Map();
   const window = {
     location: { hash },

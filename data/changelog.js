@@ -2,6 +2,13 @@
 export const changelogEntries = [
 {
   "date": "2026.12.02",
+  "version": "v1.8",
+  "summary": [
+    "환급금 수령 안내를 통합하고 신청·출금 기한과 지급 기간을 구분했습니다. Cash Japan·Self Tax Refund의 공항별 위치, 운영시간과 수수료를 확인할 수 있습니다."
+  ]
+},
+{
+  "date": "2026.12.02",
   "version": "v1.7",
   "summary": [
     "처음 이용하는 여행자를 위한 면세 안내와 단계별 바로가기를 추가하고, 주요 메뉴의 설명과 가독성을 개선했습니다."

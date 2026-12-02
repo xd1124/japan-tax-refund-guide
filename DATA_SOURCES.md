@@ -116,3 +116,6 @@
 - 일본 세관: https://www.customs.go.jp/kaigairyoko/taxrefund.htm
 - 관광청 한국어 안내: https://www.mlit.go.jp/kankocho/tax-free/content/001991776.pdf
 - 국세청 개정 안내: https://www.nta.go.jp/publication/pamph/shohi/menzei/202506/pdf/0025006-106.pdf
+# V6 추가 검토 · 2026.12.02
+
+환급 등록·출금 기한, 지급 기간, Cash Japan 및 Self Tax Refund의 공식 출처와 재검증 범위는 [V6_REVIEW.md](V6_REVIEW.md)의 ‘공식 자료 검토’에 기록했습니다. JPrefund의 세부 송금 기간은 사용자 제공 공식 화면 검토 내용에 근거하며, 이번 공개 웹 재확인과 구분합니다. 후기 출처는 검토용으로 보존하되 수령 화면에는 노출하지 않습니다.

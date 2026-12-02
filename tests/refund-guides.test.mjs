@@ -1,45 +1,90 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import { boot } from "./helpers.mjs";
-import { providers } from "../data/providers.js";
-import { refundSummaries } from "../data/refund-details.js";
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { boot } from './helpers.mjs';
+import { providers } from '../data/providers.js';
+import { refundSummaries } from '../data/refund-details.js';
 
 for (const key of Object.keys(providers)) {
-  test(`${key}: 신청·수령 안내 분리와 선택 상태 왕복 보존`, () => {
-    const { document: d, click, window: w } = boot({ hash: "#afterbuy" });
+  test(`${key}: 기존 등록 선택 보존 및 통합 수령 화면 왕복`, () => {
+    const { document: d, click, window: w } = boot({ hash: '#afterbuy' });
     click('[data-shopping-stage="after"]');
     click(`[data-registration="${key}"]`);
-    const registration = d.getElementById("shopping-provider-registration");
-    assert(registration.textContent.includes(refundSummaries[key].apply));
-    assert(!registration.textContent.includes("환급 소요 기간"));
+    assert(d.getElementById('shopping-provider-registration').textContent.includes(refundSummaries[key].apply));
     for (let round = 0; round < 2; round++) {
-      click("#shopping-provider-registration .refund-jump");
-      assert.equal(d.querySelector(".page.on").id, "beforehome");
+      click('#shopping-provider-registration .refund-jump');
+      assert.equal(d.querySelector('.page.on').id, 'beforehome');
       assert.equal(w.lastScroll.top, 0);
-      assert.equal(d.querySelector(`[data-refund-provider="${key}"]`).getAttribute("aria-pressed"), "true");
-      const receive = d.getElementById("beforehome-content");
-      for (const text of [refundSummaries[key].withdraw, refundSummaries[key].timing, `(공식 안내: ${refundSummaries[key].officialTiming})`, "검증되지 않은 개인 경험", "신용카드", "체크카드", "공항 현금 수령"]) {
-        assert(receive.textContent.includes(text), text);
+      assert.equal(d.querySelectorAll('[data-refund-provider]').length, 0);
+      const receive = d.getElementById('beforehome-content');
+      for (const data of Object.values(refundSummaries)) {
+        assert(receive.textContent.includes(data.apply));
+        assert(receive.textContent.includes(data.withdraw));
+        assert(receive.textContent.includes(data.officialTiming));
       }
-      assert.doesNotMatch(receive.innerHTML, /reddit|goldenori|tistory/i);
+      assert.doesNotMatch(receive.innerHTML, /reddit|goldenori|tistory|후기 원문/i);
       click('[data-tabs="beforehome"] [data-tab="airport"]');
       click('[data-tabs="beforehome"] [data-tab="receive"]');
-      assert.equal(d.querySelector(`[data-refund-provider="${key}"]`).getAttribute("aria-pressed"), "true");
-      click("#beforehome-content .refund-jump");
-      assert.equal(d.querySelector(".page.on").id, "afterbuy");
-      assert.equal(d.getElementById("shopping-after").hidden, false);
-      assert(d.querySelector(`[data-registration="${key}"]`).classList.contains("active"));
+      click('#beforehome-content .refund-jump');
+      assert.equal(d.querySelector('.page.on').id, 'afterbuy');
+      assert.equal(d.getElementById('shopping-after').hidden, false);
+      assert(d.querySelector(`[data-registration="${key}"]`).classList.contains('active'));
     }
   });
 }
 
-test("수령 화면에서 바꾼 모든 업체 선택이 등록 화면에 반영됨", () => {
-  const { document: d, click } = boot({ hash: "#beforehome" });
-  click('[data-tabs="beforehome"] [data-tab="receive"]');
-  for (const key of Object.keys(providers)) {
-    click(`[data-refund-provider="${key}"]`);
-    click("#beforehome-content .refund-jump");
-    assert(d.querySelector(`[data-registration="${key}"]`).classList.contains("active"));
-    click("#shopping-provider-registration .refund-jump");
+test('후기와 공식 기간 분리, 고정 출금 마감 오해 방지, 보조 검색 1개', () => {
+  const { document: d, click } = boot({ hash: '#beforehome' });
+  click('[data-tab="receive"]');
+  const panel = d.getElementById('beforehome-content');
+  assert.match(panel.textContent, /1주 이내 수령 사례 다수/);
+  assert.match(panel.textContent, /전체 이용자의 비율이나 평균을 뜻하지 않/);
+  assert.match(panel.textContent, /구매 다음 날부터 180일/);
+  assert.match(panel.textContent, /구매일부터 200일/);
+  assert.match(panel.textContent, /고정 출금 마감은 아닙니다/);
+  assert.match(panel.textContent, /송금 후: 계좌 1~5영업일/);
+  assert.match(panel.textContent, /2026.11.17/);
+  assert.match(panel.textContent, /2026.12.02 확인/);
+  assert.doesNotMatch(panel.textContent, /3~5일|약 1개월 내 지급 목표|수속 권장/);
+  assert.equal(panel.querySelectorAll('details[open]').length, 0);
+  assert.equal(panel.querySelectorAll('[data-route="stores"]').length, 1);
+  assert(panel.querySelector('a[href="https://mcc.globalblue.com/searchTransaction"]'));
+  click('#beforehome-content [data-route="stores"]');
+  assert.equal(d.querySelector('.page.on').id, 'stores');
+});
+
+test('Cash Japan 10개 터미널의 시간·위치·유인 여부와 서비스 전환', () => {
+  const { document: d, click, input } = boot({ hash: '#beforehome' });
+  click('[data-tab="receive"]');
+  const cases = [
+    ['nrt','T1','3층','06:00~23:00',false], ['nrt','T2','3층','06:00~23:00',false], ['nrt','T3','3층','06:00~22:00',true],
+    ['kix','T1','3층','07:00~24:00',true], ['kix','T2','1층','24시간',false], ['ukb','T2','1층','06:00~24:00',false],
+    ['fuk','국제선','3층','07:00~21:00',true], ['cts','국제선','3층','07:00~19:30',false],
+    ['ngo','T1','3층','07:00~22:15',true], ['ngo','T2','2층','24시간',false],
+  ];
+  for (const [airport, terminal, floor, hours, staffed] of cases) {
+    input('#cash-airport', airport, 'change');
+    input('#cash-terminal', terminal, 'change');
+    const result = d.querySelector('.cash-location').textContent;
+    for (const text of [terminal, floor, hours, staffed ? '1인 200만 엔' : '초과 수령 불가']) assert(result.includes(text), result);
   }
+  click('[data-cash-service="self"]');
+  assert.equal(d.querySelector('[data-cash-service="self"]').getAttribute('aria-pressed'), 'true');
+  assert.match(d.querySelector('.cash-location').textContent, /06:45~다음 날 01:30/);
+  assert.equal(d.querySelectorAll('#cash-airport option').length, 3);
+  input('#cash-airport', 'nrt', 'change');
+  assert.match(d.querySelector('.cash-location').textContent, /4층 · 보안검색 전/);
+  input('#cash-terminal', 'T2', 'change');
+  assert.match(d.querySelector('.cash-location').textContent, /본관 3층/);
+  input('#cash-airport', 'oka', 'change');
+  assert.match(d.querySelector('.cash-location').textContent, /06:45~21:30/);
+  assert.equal(d.getElementById('cash-terminal').value, '국제선');
+  click('[data-cash-service="cashjapan"]');
+  assert.equal(d.getElementById('cash-airport').value, 'ngo');
+  assert.equal(d.getElementById('cash-terminal').value, 'T2');
+  input('#cash-airport', 'fuk', 'change');
+  assert.equal(d.getElementById('cash-terminal').value, '국제선');
+  assert.match(d.querySelector('[data-cash-content]').textContent, /지정한 금액의 10%/);
+  click('[data-cash-service="self"]');
+  assert.match(d.querySelector('[data-cash-content]').textContent, /세전 구매금액의 1.1%/);
+  assert.match(d.querySelector('[data-cash-content]').textContent, /100엔 미만 끝자리/);
 });

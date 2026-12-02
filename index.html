@@ -6,12 +6,12 @@
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="light" name="color-scheme" />
     <title>일본 세금환급 · 가이드 대시보드</title>
-    <link rel="stylesheet" href="assets/css/base.css?v=523f8e419888" />
-    <link rel="stylesheet" href="assets/css/guides.css?v=523f8e419888" />
-    <link rel="stylesheet" href="assets/css/stores.css?v=523f8e419888" />
-    <link rel="stylesheet" href="assets/css/checklist.css?v=523f8e419888" />
-    <link rel="stylesheet" href="assets/css/calculator.css?v=523f8e419888" />
-    <link rel="stylesheet" href="assets/css/changelog.css?v=523f8e419888" />
+    <link rel="stylesheet" href="assets/css/base.css?v=6db153478ffc" />
+    <link rel="stylesheet" href="assets/css/guides.css?v=6db153478ffc" />
+    <link rel="stylesheet" href="assets/css/stores.css?v=6db153478ffc" />
+    <link rel="stylesheet" href="assets/css/checklist.css?v=6db153478ffc" />
+    <link rel="stylesheet" href="assets/css/calculator.css?v=6db153478ffc" />
+    <link rel="stylesheet" href="assets/css/changelog.css?v=6db153478ffc" />
   </head>
   <body>
     <header class="top">
@@ -495,17 +495,22 @@
         </nav>
       </section>
       <template id="cash-refund-template">
-        <div class="refund-detail">
-          <h3>공항 현금 수령</h3>
-          <div class="light">
-            <p><b>수령 방법</b> · 위탁수하물을 맡기기 전에 세관 확인을 완료하고, 지원되는 구매 건은 지정 단말기 또는 창구에서 엔화로 수령</p>
-            <p><b>수수료</b> · Cash Japan 기본 10% (지급액 기준, 최소·최대 적용 가능)</p>
-            <p><b>한도</b> · 단말기 건당 10만 엔, 초과 시 지정 창구 확인</p>
-            <p><b>소요시간</b> · 공항 및 대기 상황에 따라 다름</p>
-            <p class="notice">※ 지원 업체·터미널·운영시간을 출국 전에 확인하세요.</p>
-            <div class="source-list"><a class="source-link" href="https://www.cashjapan.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer">Cash Japan 공식 약관 ↗</a><a class="source-link" href="https://www.cashjapan.com/news/cash-japan-six-airports/" target="_blank" rel="noopener noreferrer">도입 공항 안내 ↗</a><a class="source-link" href="https://www.cashjapan.com/get-your-refund/" target="_blank" rel="noopener noreferrer">현금 수령 절차 ↗</a></div>
-          </div>
-        </div>
+        <section class="refund-cash" aria-label="공항 현금 수령">
+          <h3>공항에서 현금으로 받고 싶어요</h3>
+          <p>지원되는 구매 건은 지정 환급기나 창구에서 엔화로 받을 수 있어요. 모든 구매 건이 현금 수령을 지원하는 것은 아닙니다.</p>
+          <details class="refund-disclosure">
+            <summary>현금 수령의 공통 절차·일반 창구 안내</summary>
+            <ol class="refund-help">
+              <li>매장·환급업체에서 현금 수령 지원 여부와 사전 등록 조건을 확인하세요.</li>
+              <li>짐을 부치기 전에 세관 반출 확인을 완료하세요. 빨간색 결과라면 세관 직원의 확인을 먼저 받으세요.</li>
+              <li>해당 구매 건을 지원하는 환급기·창구에서 구매 때 사용한 여권을 제시하거나 스캔하세요.</li>
+              <li>구매 내역·수수료·실수령액을 확인한 뒤 엔화를 받으세요.</li>
+            </ol>
+            <p class="notice">일반 유인 환급 창구의 위치·제휴·수수료는 운영사마다 달라요. ‘Tax Refund’ 표시만 보고 모든 업체를 지원한다고 판단하지 말고 영수증의 지정 창구를 확인하세요. 세관 창구에서는 환급금을 지급하지 않습니다.</p>
+          </details>
+          <div class="seg cash-services" data-cash-services aria-label="현금 수령 서비스 선택"></div>
+          <div data-cash-content></div>
+        </section>
       </template>
       <section class="page" id="services">
         <button class="back" data-route="home">← 대시보드로</button>
@@ -810,7 +815,7 @@
                 </summary>
                 <img
                   class="airport-example-image"
-                  src="assets/images/airport-1.jpg?v=523f8e419888"
+                  src="assets/images/airport-1.jpg?v=6db153478ffc"
                   alt="Visit Japan Web 구매 내역에 초록색 체크 표시로 세관 확인 완료가 표시된 화면"
                   loading="lazy"
                 />
@@ -928,6 +933,6 @@
     <label class="beginner-opt"><input type="checkbox" id="beginner-never"> 다시 보지 않기</label><button type="button" id="beginner-done" class="beginner-done">확인했어요 · 가이드 시작하기</button>
   </div>
 </dialog>
-    <script type="module" src="assets/js/app.js?v=523f8e419888"></script>
+    <script type="module" src="assets/js/app.js?v=6db153478ffc"></script>
   </body>
 </html>

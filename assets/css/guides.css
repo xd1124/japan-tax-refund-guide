@@ -333,6 +333,52 @@
 
 .refund-jump { margin-top: 16px; white-space: normal; text-align: left; }
 
+/* V6: shared receiving guidance; details stay optional. */
+.refund-receive, .refund-cash { font-size: 16px; line-height: 1.75; min-width: 0; overflow-wrap: anywhere; }
+.refund-receive > h2 { margin-top: 0; }
+.refund-receive > h3, .refund-cash > h3 { margin: 28px 0 12px; }
+.refund-experience { padding: 22px; background: #eef6ee; border: 1px solid #bbd0bf; border-radius: 16px; margin: 16px 0; }
+.refund-experience h2 { color: #205c3f; font-size: clamp(24px, 4vw, 32px); margin: 4px 0 12px; line-height: 1.35; }
+.refund-experience p { margin: 8px 0; }
+.refund-eyebrow { color: #3d604b; font-size: 14px; font-weight: 700; }
+.refund-disclosure { border: 1px solid #bdcebf; border-radius: 12px; margin: 12px 0; background: #fff; padding: 0 18px; }
+.refund-disclosure > summary { cursor: pointer; min-height: 48px; padding: 13px 0; font-weight: 700; color: #24563b; line-height: 1.55; }
+.refund-disclosure[open] { padding-bottom: 16px; }
+.refund-disclosure p { margin: 8px 0 12px; }
+.refund-disclosure > summary:focus-visible, .refund-cash select:focus-visible { outline: 3px solid #a65b12; outline-offset: 3px; border-radius: 3px; }
+.refund-company { padding: 16px 0; border-top: 1px solid #dce6de; }
+.refund-company h4 { margin: 0 0 8px; font-size: 17px; color: #234a34; }
+.refund-company:last-child { padding-bottom: 0; }
+.refund-receive .notice, .refund-cash .notice { font-size: 14px; color: #4d5d50; line-height: 1.7; }
+.refund-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.refund-method { border: 1px solid var(--border); padding: 16px; border-radius: 12px; }
+.refund-method h4 { margin: 0 0 8px; font-size: 17px; }
+.refund-method p { margin: 0; }
+.refund-help { padding-left: 24px; }
+.refund-help li { padding-left: 3px; margin: 12px 0; }
+.refund-help p { margin-top: 4px; }
+.refund-cash { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 8px; }
+.cash-services { margin: 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cash-services button { white-space: normal; font-size: 16px; }
+.cash-supported { font-weight: 650; color: #23553b; }
+[data-cash-content] > h4 { font-size: 20px; margin: 16px 0 8px; }
+.cash-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.cash-filters select { width: 100%; min-width: 0; min-height: 48px; font: inherit; border: 1px solid #8da493; border-radius: 8px; color: #203c2d; background-color: #fff; padding: 10px 34px 10px 12px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23203c2d' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.cash-filters label { font-size: 14px; font-weight: 700; }
+.cash-location { padding: 18px; background: #f1f7f1; border-radius: 12px; border: 1px solid #bdcebf; }
+.cash-location h4 { margin: 0 0 12px; font-size: 18px; }
+.cash-facts { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 12px; margin: 0; }
+.cash-facts dt { color: #47614e; font-size: 14px; }
+.cash-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .refund-methods { grid-template-columns: 1fr; }
+  .refund-experience { padding: 17px; }
+  .refund-disclosure { padding-left: 14px; padding-right: 14px; }
+  .cash-facts { grid-template-columns: 72px minmax(0, 1fr); gap: 8px; }
+  .cash-location { padding: 14px; }
+}
+@media (max-width: 360px) { .cash-filters { grid-template-columns: 1fr; } }
+
 /* V5 beginner guide and primary stage navigation */
 #shopping-stage-tabs, [data-tabs="beforehome"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 #shopping-stage-tabs button, [data-tabs="beforehome"] button { min-height:76px; font-size:17px; font-weight:750; color:#254b37; border:1px solid #789784; background:#fff; padding:12px; text-align:left; white-space:normal; }

@@ -6,6 +6,8 @@ HTML/CSS/JavaScript 기반 GitHub Pages 정적 사이트입니다. 프레임워�
 
 ## 실행
 
+V6 변경 내용과 공식 자료 확인 범위는 [V6_REVIEW.md](V6_REVIEW.md)에 정리했습니다.
+
 Node.js 22 이상과 npm을 사용합니다.
 
 ```sh
