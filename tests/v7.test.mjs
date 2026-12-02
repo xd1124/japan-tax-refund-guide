@@ -16,7 +16,7 @@ test("면세 기준을 먼저 제공하고 합산·예외·등록 바로가기 �
   const { document: d, click } = boot({ hash: "#afterbuy" });
   const before = d.getElementById("shopping-before");
   assert(before.firstElementChild.classList.contains("purchase-minimum"));
-  for (const text of ["5,000엔", "5,500엔", "5,400엔", "3,000엔", "2,000엔", "공동 면세 카운터", "같은 구매자", "환급 완료까지"]) assert(before.textContent.includes(text), text);
+  for (const text of ["5,000엔", "5,500엔", "5,400엔", "3,000엔", "2,000엔", "공동 면세 카운터", "같은 구매자", "환급이 완료될 때까지"]) assert(before.textContent.includes(text), text);
   click('[data-registration="ocean"]');
   click("#shopping-registration-open");
   assert.equal(before.hidden, true);
@@ -24,6 +24,35 @@ test("면세 기준을 먼저 제공하고 합산·예외·등록 바로가기 �
   assert(d.querySelector('[data-registration="ocean"]').classList.contains("active"));
   assert.match(d.getElementById("faq").textContent, /세전 합계 5,000엔 이상/);
   assert.match(d.getElementById("beginner-dialog").textContent, /세전 합계 5,000엔 이상/);
+});
+
+test("QR 안내는 한 카드에 통합하고 사례와 등록 연결을 보존", () => {
+  const { document: d, click } = boot({ hash: "#afterbuy" });
+  const card = d.querySelector("#shopping-before .refund-qr-card");
+  assert.equal(d.querySelectorAll(".refund-qr-card").length, 1);
+  assert.equal(card.querySelector("h3").textContent, "계산하고 나면 무엇을 받나요?");
+  assert(card.previousElementSibling.textContent.includes("여권 또는 QR코드 준비"));
+  assert(!card.previousElementSibling.textContent.includes("영수증과 환급용"));
+  assert(card.querySelector(".important-emphasis.text-warning").textContent.includes("환급이 완료될 때까지"));
+  const details = card.querySelector("details");
+  assert(!details.hasAttribute("open"));
+  assert.equal(details.querySelectorAll(".step").length, 3);
+  for (const text of ["영수증에 QR코드", "환급 안내 책자", "매장 태블릿", "서로 다른 용도"]) assert(details.textContent.includes(text));
+  assert.equal(card.lastElementChild.id, "shopping-registration-open");
+  click("#shopping-registration-open");
+  assert.equal(d.getElementById("shopping-after").hidden, false);
+});
+
+test("제도 변경 배경은 기존 비교표 내부에서만 펼쳐짐", () => {
+  const { document: d } = boot();
+  const comparison = d.querySelector("#beginner-dialog details");
+  const background = comparison.querySelector(".reform-background");
+  assert(!comparison.hasAttribute("open"));
+  assert.equal(background.previousElementSibling.tagName, "TABLE");
+  assert.equal(comparison.querySelectorAll("tbody tr").length, 6);
+  assert.equal(d.querySelectorAll(".reform-background").length, 1);
+  assert.equal(background.querySelectorAll("details,button,a").length, 0);
+  for (const text of ["왜 면세제도가 바뀌었나요?", "일본에서 재판매", "출국할 때", "소모품 구매 한도와 특수 포장", "일본 재무성·국세청·관광청 공식 안내 기준"]) assert(background.textContent.includes(text));
 });
 
 test("구매기록 상태 순서, 실제 이미지 1장, GREEN RED 안내 분리", () => {
