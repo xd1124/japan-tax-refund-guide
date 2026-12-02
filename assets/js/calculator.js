@@ -1,4 +1,4 @@
-import { readSaved, writeSaved } from "./storage.js?v=b0be581d66ce";
+import { readSaved, writeSaved } from "./storage.js?v=8092c6691aed";
 
 export const FX_KEY = "japan-refund-official-fx-v1";
 export const FX_URL = "https://api.frankfurter.dev/v2/rate/JPY/KRW";

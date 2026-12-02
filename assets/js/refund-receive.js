@@ -1,6 +1,6 @@
-import { refundSummaries, pieDelayNotice } from '../../data/refund-details.js?v=b0be581d66ce';
-import { element, externalLink } from './dom.js?v=b0be581d66ce';
-import { renderCashRefunds } from './cash-refunds.js?v=b0be581d66ce';
+import { refundSummaries, pieDelayNotice } from '../../data/refund-details.js?v=8092c6691aed';
+import { element, externalLink } from './dom.js?v=8092c6691aed';
+import { renderCashRefunds } from './cash-refunds.js?v=8092c6691aed';
 
 export function renderRefundReceive(document, panel, providers, openRegistration) {
   const section = element(document, 'div', 'refund-receive');

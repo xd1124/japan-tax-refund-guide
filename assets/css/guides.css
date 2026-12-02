@@ -458,10 +458,16 @@
 .beginner-body .reform-background h4 { margin:0 0 8px; font-size:15px; line-height:1.6; color:#28352F; }
 .beginner-body .reform-background p { margin:8px 0; font-size:14px; line-height:1.7; color:#28352F; }
 .beginner-body .reform-background small { display:block; margin-top:10px; font-size:12px; }
-.refund-qr-card .refund-qr-title { display:flex; align-items:center; gap:8px; font-size:17px; line-height:1.6; }
-.refund-qr-title svg { flex-shrink:0; }
-.refund-qr-card .refund-qr-details { margin:16px 0; padding:0; }
-.refund-qr-details > summary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding:12px 14px; box-sizing:border-box; font-size:16px; font-weight:700; cursor:pointer; list-style:none; }
+.panel.refund-qr-card { padding:12px; color:#28352F; }
+.refund-qr-card > h3 { margin:0 0 10px; font-size:24px; line-height:1.4; color:#28352F; }
+.refund-qr-intro { display:flex; align-items:center; gap:12px; }
+.refund-qr-icon { display:grid; place-items:center; flex:0 0 60px; height:60px; border-radius:12px; background:#e6f0e9; color:var(--green); }
+.refund-qr-icon svg { width:30px; height:30px; }
+.refund-qr-card .refund-qr-title { margin:0 0 4px; font-size:14px; line-height:1.5; color:#28352F; }
+.refund-qr-intro p { margin:0; font-size:13px; line-height:1.6; }
+.refund-qr-card > p { margin:12px 0; font-size:13px; line-height:1.6; }
+.refund-qr-card .refund-qr-details { margin:20px 0; padding:20px 0; border-top:1px solid #e8ece9; border-bottom:1px solid #e8ece9; }
+.refund-qr-details > summary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding:12px; border:1px solid #e8ece9; border-radius:9px; box-sizing:border-box; font-size:13px; font-weight:600; color:#28352F; cursor:pointer; list-style:none; }
 .refund-qr-details > summary::-webkit-details-marker { display:none; }
 .refund-qr-details > :not(summary) { margin-left:14px; margin-right:14px; }
 .refund-qr-details[open] > summary .disclosure-arrow { transform:rotate(180deg); }
