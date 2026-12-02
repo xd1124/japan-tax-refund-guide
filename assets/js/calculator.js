@@ -1,4 +1,4 @@
-import { readSaved, writeSaved } from "./storage.js?v=6db153478ffc";
+import { readSaved, writeSaved } from "./storage.js?v=34e696fc3efb";
 
 export const FX_KEY = "japan-refund-official-fx-v1";
 export const FX_URL = "https://api.frankfurter.dev/v2/rate/JPY/KRW";
@@ -45,7 +45,7 @@ export function initCalculator(
     );
     el("estimate").textContent = "¥" + result.refund.toLocaleString("ja-JP");
     el("breakdown").textContent =
-      `세금 상당액 ¥${result.tax.toLocaleString()} − 수수료 ¥${result.fee.toLocaleString()}`;
+      `상품 가격에 포함된 세금 ¥${result.tax.toLocaleString()} − 환급받을 때 빠지는 수수료 ¥${result.fee.toLocaleString()}`;
     el("estimate-krw").textContent =
       Number.isFinite(value) && value > 0
         ? "₩" +

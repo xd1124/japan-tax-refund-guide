@@ -24,5 +24,8 @@
   margin-top: 12px;
 }
 .krw-estimate {
+  font-size: 35px;
+}
+.jpy-estimate {
   font-size: clamp(18px, 5vw, 32px);
 }
