@@ -6,129 +6,74 @@
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="light" name="color-scheme" />
     <title>일본 세금환급 · 가이드 대시보드</title>
-    <link rel="stylesheet" href="assets/css/base.css?v=8092c6691aed" />
-    <link rel="stylesheet" href="assets/css/guides.css?v=8092c6691aed" />
-    <link rel="stylesheet" href="assets/css/stores.css?v=8092c6691aed" />
-    <link rel="stylesheet" href="assets/css/checklist.css?v=8092c6691aed" />
-    <link rel="stylesheet" href="assets/css/calculator.css?v=8092c6691aed" />
-    <link rel="stylesheet" href="assets/css/changelog.css?v=8092c6691aed" />
+    <link rel="stylesheet" href="assets/css/design-system.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/base.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/guides.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/stores.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/checklist.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/calculator.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/changelog.css?v=bc25bc4a83a6" />
+    <link rel="stylesheet" href="assets/css/home.css?v=bc25bc4a83a6" />
   </head>
   <body>
-    <header class="top">
-      <div class="top-inner">
-        <div class="brand">
-          <button
-            type="button"
-            class="logo-home"
-            data-route="home"
-            aria-label="일본 세금환급 가이드 메인으로"
-          >
-            <span class="logo" aria-hidden="true">▰</span
-            ><span>일본 세금환급 가이드</span></button
-          ><button
-            type="button"
-            id="changelog-open"
-            aria-haspopup="dialog"
-            aria-controls="changelog-dialog"
-          >
-            업데이트 내역
-          </button>
-        </div>
-        <nav class="nav">
-          <button class="active" data-route="home">대시보드</button
-          ><button data-route="before">여행 전</button
-          ><button data-route="afterbuy">쇼핑할 때</button
-          ><button data-route="beforehome">귀국 전</button
-          ><button data-route="summary">계산기</button
-          ><button data-route="faq">FAQ</button>
-        </nav>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <button type="button" class="logo-home site-brand" data-route="home" aria-label="일본 면세 가이드 메인으로">
+          <span class="site-logo" aria-hidden="true"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 3 5 8 5-8M7 12h10M7 16h10M12 11v10"/></svg></span><span>일본 면세 가이드</span>
+        </button>
+        <button type="button" class="site-menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-menu">메뉴 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
+      <!-- 기존 목적지에 접근하는 임시 disclosure. 최종 메뉴 정보 구조는 후속 검토. -->
+      <nav class="nav site-menu" id="site-menu" aria-label="전체 메뉴" hidden>
+        <button type="button" class="active" data-route="home" aria-current="page">메인</button>
+        <button type="button" data-route="before">여행 전</button>
+        <button type="button" data-route="afterbuy">쇼핑할 때</button>
+        <button type="button" data-route="beforehome">귀국 전</button>
+        <button type="button" data-route="summary">환급금 계산</button>
+        <button type="button" data-route="stores">면세 매장 검색</button>
+        <button type="button" data-route="faq">FAQ</button>
+        <button type="button" data-route="checklist">체크리스트 <span id="home-check-count">0 / 8 완료</span></button>
+        <button type="button" data-route="services">업체별 안내</button>
+        <button type="button" id="changelog-open" aria-haspopup="dialog" aria-controls="changelog-dialog">업데이트 내역</button>
+      </nav>
     </header>
     <main class="wrap">
-      <section class="page on" id="home">
-        <div class="hero">
-          <div class="kicker">● JAPAN TAX REFUND GUIDE</div>
-          <h1>환급 대시보드</h1>
-          <p class="sub">
-            2026년 11월 개정 일본 면세제도. 여행 전부터 구매 후, 귀국 전까지
-            순서대로 확인하세요.
-          </p>
-        </div>
-        <button type="button" id="beginner-open" class="beginner-entry" aria-haspopup="dialog" aria-controls="beginner-dialog"><span><strong>일본 면세가 처음이신가요?</strong><small>바뀐 면세제도와 환급받는 방법 · 1분 가이드</small></span><span aria-hidden="true">→</span></button>
-        <div class="dashboard-section-heading">
-          <h2 class="dashboard-section-title">여행 단계</h2>
-          <span aria-hidden="true">·</span>
-          <button type="button" class="store-heading-link" data-route="stores">매장찾기 →</button>
-        </div>
-        <div class="grid travel-flow" aria-label="여행 단계">
-          <button class="card" data-route="before">
-            <div class="num">01 / BEFORE TRAVEL</div>
-            <div class="arrow">↗</div>
-            <h2>여행 가기 전</h2>
-            <p>Visit Japan Web 등록과 면세 구매용 QR코드를 준비하세요.</p>
-            <div class="tags">
-              <span class="tag">Visit Japan Web</span
-              ><span class="tag">여권·상륙허가증</span
-              ><span class="tag">쇼핑용 QR</span>
+      <section class="page on v8-home" id="home" aria-labelledby="home-title">
+        <nav class="home-tools" aria-label="빠른 도구">
+          <button type="button" data-route="summary"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m6 0h1M8 15h1m6 0h1M8 19h1m6 0h1"/></svg><span>환급금 계산</span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" data-route="stores"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>면세 매장 찾기</span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+        </nav>
+        <div class="home-content">
+          <div class="home-intro">
+            <p class="home-eyebrow">한국 여행자를 위한 웹 가이드</p>
+            <h1 id="home-title">일본 면세, 어렵지 않아요.</h1>
+            <p class="home-description">쇼핑부터 공항, 환급금 수령까지.</p>
+            <div class="home-trust">
+              <p>정부·환급업체 공식 자료 기반</p>
+              <p class="home-verified">제도 변경 안내 확인 <time datetime="2026-12-03">2026.12.03</time><br>매장·업체 정보의 확인일은 항목별로 달라요.</p>
             </div>
-          </button>
-          <button class="card" data-route="afterbuy">
-            <div class="num">02 / AT THE STORE</div>
-            <div class="arrow">↗</div>
-            <h2>물건 살 때</h2>
-            <p>
-              여권을 준비하고 매장에서 안내하는 QR 방식과 구매 후 환급 등록을
-              확인하세요.
-            </p>
-            <div class="tags">
-              <span class="tag">여권 준비</span
-              ><span class="tag">매장 QR 안내</span
-              ><span class="tag">환급 등록</span>
-            </div>
-          </button>
-          <button class="card" data-route="beforehome">
-            <div class="num">03 / BEFORE RETURN</div>
-            <div class="arrow">↗</div>
-            <h2>집에 가기 전</h2>
-            <p>
-              공항에서 구매한 물건을 가지고 출국하는지 확인받고, 환급금을 받는 방법을 알아보세요.
-            </p>
-            <div class="tags">
-              <span class="tag">Visit Japan Web</span
-              ><span class="tag">공항 단말기</span><span class="tag">출국</span>
-            </div>
-          </button>
-        </div>
-        <aside
-          class="panel checklist-shortcut"
-          aria-labelledby="checklist-shortcut-title"
-        >
-          <div class="checklist-shortcut-head">
-            <span class="logo" aria-hidden="true">✓</span>
-            <div>
-              <h3 id="checklist-shortcut-title">출국 준비 체크리스트</h3>
-              <p class="sub">
-                출국 전 준비를 확인하고, 남은 항목을 이어서 체크하세요.
-              </p>
-            </div>
-            <b id="home-check-count" aria-live="polite">0 / 8 완료</b>
+            <button type="button" id="beginner-open" class="home-reform" aria-haspopup="dialog" aria-controls="beginner-dialog">
+              <span class="home-reform-copy"><strong>2026년 11월, 면세가 바뀌었어요.</strong><span>세금까지 결제하고 출국 확인 후 돌려받아요.</span><span class="home-reform-link">바뀐 제도 알아보기 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></span>
+              <svg class="home-receipt" viewBox="0 0 80 88" aria-hidden="true" focusable="false"><g transform="rotate(-8 31 38)"><path d="M9 8h44v62l-5-3-6 3-5-3-6 3-5-3-6 3-5-3-6 3z" fill="currentColor"/><path d="M18 22h26M18 30h26M18 38h18M18 46h22" stroke="#184B41" stroke-width="2" stroke-linecap="round"/></g><circle cx="55" cy="62" r="21" fill="var(--color-illustration-coin)" stroke="#184B41" stroke-width="2"/><path d="m48 51 7 10 7-10M48 62h14M48 67h14M55 60v14" stroke="#184B41" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
-          <div
-            class="progress"
-            id="home-check-progress"
-            role="progressbar"
-            aria-label="출국 준비 체크리스트 완료"
-            aria-valuemin="0"
-            aria-valuemax="8"
-            aria-valuenow="0"
-          >
-            <div id="home-check-fill"></div>
-          </div>
-          <button class="smallbtn" data-route="checklist">
-            체크리스트 열기 →
-          </button>
-        </aside>
-        <div id="home-store-mount">
+          <section class="home-situations" aria-labelledby="home-situations-title">
+            <h2 id="home-situations-title">지금 어떤 상황인가요?</h2>
+            <ul class="home-task-list">
+              <li><button type="button" class="home-task" data-route="before"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="6" width="14" height="14" rx="2"/><path d="M9 6V3h6v3M9 10v6m6-6v6M8 20v1m8-1v1"/></svg><span class="home-task-copy"><strong>여행 준비 중이에요</strong><span>여권과 면세 준비물</span></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></li>
+              <li><button type="button" class="home-task" data-guide-view="shopping"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l2 13H3L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="home-task-copy"><strong>물건을 사려고 해요</strong><span>면세 조건과 최소 구매금액</span></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></li>
+              <li><button type="button" class="home-task" data-guide-view="registration"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h4v4h-7z"/></svg><span class="home-task-copy"><strong>계산하고 QR을 받았어요</strong><span>환급 신청 및 등록 방법</span></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></li>
+              <li><button type="button" class="home-task" data-guide-view="airport"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 3-6 18-4-8-9-4L22 3zM12 13l5-5"/></svg><span class="home-task-copy"><strong>공항에 도착했어요</strong><span>짐을 부치기 전 해야 할 일</span></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></li>
+              <li><button type="button" class="home-task" data-guide-view="receive"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-6v5h6M16 12.5h1"/></svg><span class="home-task-copy"><strong>환급금이 아직 안 들어왔어요</strong><span>수령 기간과 확인 방법</span></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+      <section class="page" id="stores">
+        <button class="back" data-route="home">← 대시보드로</button>
+        <div class="kicker">STORE FINDER</div>
+        <h1>매장 검색</h1>
+        <div id="stores-store-mount">
         <div class="panel store-search" id="store-finder">
           <div class="store-search-top">
             <div>
@@ -187,25 +132,6 @@
           </div>
         </div>
         </div>
-        <div class="grid support-tools" aria-label="지원 도구">
-          <button class="card" data-route="summary">
-            <div class="num">SUPPORT TOOL</div>
-            <h2>환급 계산기</h2>
-            <p>
-              구매금액과 수수료를 입력하고 엔화·원화 돌려받을 예상 금액을 확인하세요.
-            </p></button
-          ><button class="card" data-route="services">
-            <div class="num">SUPPORT TOOL</div>
-            <h2>업체별 환급 정보</h2>
-            <p>환급업체별 등록 방법, 수수료와 환급 소요 기간을 비교하세요.</p>
-          </button>
-        </div>
-      </section>
-      <section class="page" id="stores">
-        <button class="back" data-route="home">← 대시보드로</button>
-        <div class="kicker">STORE FINDER</div>
-        <h1>매장 검색</h1>
-        <div id="stores-store-mount"></div>
       </section>
       <section class="page" id="before">
         <button class="back" data-route="home">← 대시보드로</button>
@@ -814,7 +740,7 @@
           <h3>세관 확인 결과는 어떻게 보나요?</h3>
           <h4 class="result-method-title"><span>방법 A :</span> <span>Visit Japan Web 결과</span></h4><p>Visit Japan Web의 구매기록(History)에서 구매 금액 옆 기호를 확인하세요. 구매기록별 진행 상태와 공항 GREEN·RED 검사 결과는 구분해서 읽어요.</p><details class="airport-example"><summary class="airport-example-summary"><span aria-hidden="true">▧</span><strong>Visit Japan Web 실제 화면 보기</strong><span class="disclosure-arrow" aria-hidden="true">⌄</span></summary><figure class="purchase-screen"><figcaption>사진의 빨간 표시로 강조된 <strong>구매 금액 오른쪽 기호</strong>를 확인하세요. 초록 체크가 표시된 실제 화면 한 장입니다.</figcaption><img
                   class="airport-example-image"
-                  src="assets/images/airport-1.jpg?v=8092c6691aed"
+                  src="assets/images/airport-1.jpg?v=bc25bc4a83a6"
                   alt="Visit Japan Web 구매 내역에 초록색 체크 표시로 세관 확인 완료가 표시된 화면"
                   loading="lazy"
                 /></figure></details><div class="record-status-list"><article class="record-status"><span class="record-icon completed" aria-hidden="true">✓</span><div><b>Completed</b><h4>세관 확인 완료</h4><p>이 구매기록의 반출 확인이 끝났어요. 실제 환급금 입금 완료를 뜻하지는 않아요.</p></div></article><article class="record-status"><span class="record-icon incomplete" aria-hidden="true">!</span><div><b>Not Completed</b><h4>세관 확인 미완료</h4><p>이 구매기록은 세관 반출 확인이 더 필요해요. 완료되지 않으면 환급받을 수 없어요.</p></div></article><article class="record-status"><span class="record-icon expired" aria-hidden="true">×</span><div><b>Not approved or expired</b><h4>미승인 또는 기한 만료</h4><p>물품 미소지 등으로 승인되지 않았거나 확인 기한이 지난 기록이에요. 환급 대상에서 제외돼요.</p></div></article></div><div class="light"><strong>구매기록 상태와 검사 결과는 다른 화면이에요.</strong><p>구매기록의 빨간 느낌표만으로 검사 지시를 판단하지 마세요. 수속 직후 결과 화면에서 RED 또는 검사 필요(Not Completed) 안내를 받았다면 세관 검사 장소로 이동하세요. 미완료 기록은 직원에게 확인하고, 출국 전에 완료 여부를 다시 확인하세요.</p></div><a class="source-link" href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/faqkor.htm" target="_blank" rel="noopener noreferrer">국세청 구매기록·결과 화면 설명 ↗</a></section><section class="airport-block">
@@ -942,9 +868,9 @@
     <ul class="beginner-rules"><li><strong>짐을 부치기 전에</strong> 세관 확인하기</li><li>구매일 다음 날부터 90일 이내 일본에서 출국하고 확인받기</li><li>같은 날·같은 매장·같은 구매자 기준 세전 합계 5,000엔 이상 구매하기 (여러 번 구매도 합산 수속 가능)</li><li>특수 포장은 없어졌지만 음식·화장품 등 면세 소모품을 일본에서 소비하지 않기</li><li>면세 물품은 모두 가지고 출국하기. 하나라도 없으면 같은 구매기록 전체가 환급 대상에서 제외됩니다.</li></ul>
     <details><summary>휴대폰으로 공항 면세 확인이 가능한가요?</summary><p>나리타·하네다·간사이·주부·신치토세·후쿠오카·나하 공항의 국제선 출발 로비에서 전용 Wi-Fi에 연결하면 Visit Japan Web으로 확인할 수 있어요. 호텔에서 미리 완료하는 방식은 아니에요.</p></details>
     <p class="beginner-source">일본 세관·국세청·관광청 공식 안내 기준<br><a href="https://www.mlit.go.jp/kankocho/tax-free/content/001991776.pdf" target="_blank" rel="noopener noreferrer">공식 한국어 안내 보기 ↗</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">일본 세관 안내 ↗</a></p>
-    <label class="beginner-opt"><input type="checkbox" id="beginner-never"> 다시 보지 않기</label><button type="button" id="beginner-done" class="beginner-done">확인했어요 · 가이드 시작하기</button>
+    <button type="button" id="beginner-done" class="beginner-done">확인했어요 · 가이드 시작하기</button>
   </div>
 </dialog>
-    <script type="module" src="assets/js/app.js?v=8092c6691aed"></script>
+    <script type="module" src="assets/js/app.js?v=bc25bc4a83a6"></script>
   </body>
 </html>

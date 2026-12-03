@@ -1,0 +1,89 @@
+/* Pretendard v1.3.9 · SIL OFL 1.1 · unmodified upstream Korean subsets. */
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard/Pretendard-Regular.subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard/Pretendard-SemiBold.subset.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard/Pretendard-Bold.subset.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --color-bg: #fbf9f2;
+  --color-brand: #184b41;
+  --color-text: #162e29;
+  --color-muted: #52625d;
+  --color-surface-soft: #e7eee6;
+  --color-attention: #a45138;
+  --color-divider: #d3dad0;
+  --color-on-brand: #fff;
+  --color-illustration-coin: #f0cd77;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --text-small: .875rem;
+  --text-caption: .8125rem;
+  --text-body: 1rem;
+  --text-section: 1.25rem;
+  --text-page: 1.75rem;
+  --text-hero: clamp(1.875rem, 7.8vw, 2.125rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --page-gutter: 20px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --touch-size: 48px;
+}
+.v8-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Opt-in components: legacy detail layouts are not restyled en masse. */
+.v8-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-size);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: 600 var(--text-body)/1.5 var(--font-sans);
+  text-decoration: none;
+}
+.v8-button--secondary {
+  background: var(--color-surface-soft);
+  color: var(--color-brand);
+}
+:where(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 4px;
+}
+.v8-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .change { animation: none; }
+}

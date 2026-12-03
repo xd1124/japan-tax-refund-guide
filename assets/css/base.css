@@ -1,10 +1,10 @@
 :root {
-  --bg: #f8faf8;
-  --ink: #19251e;
-  --muted: #708078;
-  --green: #306d53;
-  --tint: #e9f2eb;
-  --border: #e1e8e1;
+  --bg: var(--color-bg);
+  --ink: var(--color-text);
+  --muted: var(--color-muted);
+  --green: var(--color-brand);
+  --tint: var(--color-surface-soft);
+  --border: var(--color-divider);
   --shadow: 0 10px 36px #2037280a;
 }
 * {
@@ -16,13 +16,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  font:
-    15px/1.65 -apple-system,
-    BlinkMacSystemFont,
-    "Pretendard",
-    "Noto Sans KR",
-    "Malgun Gothic",
-    sans-serif;
+  font: 15px/1.65 var(--font-sans);
   color: var(--ink);
 }
 button,
