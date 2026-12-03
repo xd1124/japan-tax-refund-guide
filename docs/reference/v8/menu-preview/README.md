@@ -1,6 +1,6 @@
 # V8 햄버거 메뉴 구현 미리보기
 
-2026-12-03 (Asia/Seoul), `feat/v8-redesign`의 메뉴 구현을 Cloud Chromium에서 캡처했다. **사용자 검토 대기 중인 구현 결과이며 승인 디자인 원본이 아니다.** 운영 HTML·CSS·JavaScript에서 사용하지 않는다. 기존 메인 디자인 승인은 DESIGN_SYSTEM.md와 V8_PLAN.md에 별도로 기록했다.
+2026-12-03 (Asia/Seoul), `feat/v8-redesign`의 메뉴 구현을 Cloud Chromium에서 캡처했다. 캡처 당시 검토 대기였고, 이후 사용자가 직접 미리보기를 확인하고 다음 단계 진행을 승인했다. 대화에서 제공된 원본 디자인 이미지와는 구분한다. 운영 HTML·CSS·JavaScript에서 사용하지 않는다. 메인·메뉴 승인은 DESIGN_SYSTEM.md와 V8_PLAN.md에 기록했다.
 
 | 화면 | 캡처 | 확인할 부분 |
 | --- | --- | --- |

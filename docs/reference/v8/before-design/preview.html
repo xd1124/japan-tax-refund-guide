@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>여행 전 화면 — V8 설계 검토</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #fbf9f2; }
+    body { display: flex; flex-direction: column; }
+    .review-bar { flex: none; padding: 7px 12px; background: #e7eee6; color: #162e29; font: 13px/1.5 sans-serif; display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+    .review-bar a { color: #184b41; }
+    iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+  </style>
+  <script src="preview.js" type="module"></script>
+</head>
+<body>
+  <div class="review-bar"><span>설계 검토용 · 여행 전 화면</span><a href="../../../../index.html#before">현재 화면과 비교</a></div>
+  <iframe id="review-frame" title="여행 전 화면 설계안 — 기존 앱에 임시 적용한 미리보기"></iframe>
+  <template id="before-proposal">
+    <nav class="before-breadcrumb" aria-label="현재 위치"><button type="button" data-route="home">홈</button><span aria-hidden="true">›</span><span aria-current="page">여행 전</span></nav>
+    <div class="before-intro">
+      <div>
+        <h1>여행 전 준비</h1>
+        <p class="before-lead">실물 여권은 꼭 챙기세요.<br>면세 구매용 QR은 선택이에요.</p>
+      </div>
+      <svg class="before-passport v8-icon" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect x="6" y="3" width="50" height="70" rx="5"/><path d="M14 3v70M25 57h20M25 63h14"/><circle cx="35" cy="30" r="12"/><path d="M23 30h24M35 18c-8 6-8 18 0 24m0-24c8 6 8 18 0 24"/></svg>
+    </div>
+
+    <section class="before-essentials" aria-labelledby="before-essentials-title">
+      <h2 id="before-essentials-title">먼저 챙길 것</h2>
+      <ul class="before-prep-list">
+        <li>
+          <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M9 16h6M9 19h4"/></svg>
+          <div><h3>실물 여권</h3><p>매장에서 제시할 수 있도록 여행 중 계속 가지고 다니세요. 면세 구매용 QR을 써도 챙겨야 해요.</p></div>
+        </li>
+        <li>
+          <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 3-6 18-4-8-9-4L22 3zM12 13l5-5"/></svg>
+          <div><h3>출국 항공편 정보</h3><p>일본에서 출국하는 항공편 정보를 확인해 두세요.</p></div>
+        </li>
+      </ul>
+      <button type="button" class="before-text-link" data-route="checklist">전체 준비물 체크하기 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+    </section>
+
+    <aside class="before-refund-note" aria-label="바뀐 면세 방식">
+      <strong>세금까지 결제하고, 나중에 돌려받아요.</strong>
+      <p>2026년 11월부터는 세금이 포함된 금액을 결제한 뒤, 출국 시 공항에서 면세 확인을 거쳐 환급받아요.</p>
+    </aside>
+
+    <section class="before-qr" aria-labelledby="before-qr-title">
+      <div class="before-section-title"><h2 id="before-qr-title">면세 구매용 QR 준비</h2><span class="before-optional">선택</span></div>
+      <p>Visit Japan Web에서 만들 수 있어요. QR을 지원하는 매장에서는 여권 정보 제공 절차가 간편해져요.</p>
+      <p class="before-qr-answer"><strong>QR이 없어도 실물 여권으로 면세 구매 절차를 진행할 수 있어요.</strong></p>
+      <p class="before-timing"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>QR은 <strong>일본 입국 후</strong> 완성할 수 있어요.</span></p>
+      <details class="before-qr-details">
+        <summary><span>QR 준비 방법 보기</span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="before-qr-content">
+          <ol class="before-qr-steps">
+            <li><span class="before-step-number" aria-hidden="true">1</span><div><span class="before-step-time">출발 전 준비</span><h3>여권 사진 등록</h3><p>Visit Japan Web의 「면세 구입·환급 수속」에서 여권의 얼굴 사진이 있는 페이지를 등록해요.</p></div></li>
+            <li><span class="before-step-number" aria-hidden="true">2</span><div><span class="before-step-time">일본 입국 후</span><h3>상륙허가 정보 등록</h3><p>일본 입국 심사 때 여권에 붙여 주는 상륙허가 스티커의 정보를 등록해요.</p></div></li>
+          </ol>
+          <p>등록을 마치면 「면세 QR코드 표시」를 이용할 수 있어요. 지원 매장에서 구매할 때 직원에게 보여주세요.</p>
+          <p class="before-small">Visit Japan Web은 일본 입국 수속과 출국 시 공항 면세 확인에도 활용하는 서비스예요. 위 두 단계는 면세 구매용 QR 준비에 관한 안내예요.</p>
+          <a class="before-external before-manual" href="https://services.digital.go.jp/ko/visit-japan-web/guide/" target="_blank" rel="noopener noreferrer">디지털청 공식 사용 가이드 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7M10 14 21 3M10 3H3v18h18v-7"/></svg><span class="before-sr-only"> (새 탭)</span></a>
+        </div>
+      </details>
+      <a class="before-external before-vjw" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">Visit Japan Web 열기 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7M10 14 21 3M10 3H3v18h18v-7"/></svg><span class="before-sr-only"> (새 탭)</span></a>
+      <p class="before-small before-qr-distinction">면세 구매용 QR은 영수증의 환급 신청용 QR이나 공항에서 하는 면세 확인과 달라요. 모든 매장이 구매용 QR을 지원하는 것은 아니에요.</p>
+    </section>
+
+    <section class="before-planning" aria-labelledby="before-planning-title">
+      <h2 id="before-planning-title">쇼핑 계획이 있다면</h2>
+      <div class="before-links">
+        <button type="button" class="before-link-row" data-route="stores"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span><strong>면세 매장 찾기</strong><small>지점별 면세 여부와 환급업체 확인</small></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" class="before-link-row" data-route="services"><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-6v5h6M16 12.5h1"/></svg><span><strong>환급업체별 안내</strong><small>수수료와 등록 방법 확인</small></span><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <nav class="before-next" aria-label="다음 안내">
+      <span>다음으로 · 쇼핑할 때</span>
+      <button type="button" class="v8-button" data-before-shopping data-route="afterbuy">면세 조건 확인하기 <svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </nav>
+  </template>
+</body>
+</html>
