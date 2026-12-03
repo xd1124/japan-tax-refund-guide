@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>여행 전 화면 — V8 설계 검토</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #fbf9f2; }
-    body { display: flex; flex-direction: column; }
+    html, body { margin: 0; min-height: 100%; background: #fbf9f2; }
     .review-bar { flex: none; padding: 7px 12px; background: #e7eee6; color: #162e29; font: 13px/1.5 sans-serif; display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
     .review-bar a { color: #184b41; }
-    iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+    .review-fallback { max-width: 760px; margin: 32px auto; padding: 20px; color: #162e29; font: 16px/1.7 sans-serif; }
+    .review-fallback a { color: #184b41; }
+    .review-fallback img { display: block; width: min(100%, 390px); height: auto; margin-top: 24px; }
   </style>
-  <script src="preview.js" type="module"></script>
+  <script src="preview.js?v=direct-1" type="module"></script>
 </head>
 <body>
   <div class="review-bar"><span>설계 검토용 · 여행 전 화면</span><a href="../../../../index.html#before">현재 화면과 비교</a></div>
-  <iframe id="review-frame" title="여행 전 화면 설계안 — 기존 앱에 임시 적용한 미리보기"></iframe>
+  <section class="review-fallback" id="review-fallback" aria-live="polite">
+    <p id="review-status">직접 조작 시안을 불러오고 있어요. 아래 이미지로도 확인할 수 있습니다.</p>
+    <p><a href="before-mobile.png">모바일 이미지</a> · <a href="before-desktop.png">PC 이미지</a> · <a href="https://github.com/xd1124/japan-tax-refund-guide/tree/feat/v8-redesign/docs/reference/v8/before-design" target="_blank" rel="noopener noreferrer">GitHub에 보관한 이미지</a></p>
+    <img src="before-mobile.png" alt="여행 전 설계안: 여권 준비, 선택형 QR 안내, 매장 검색과 다음 행동 순서" width="390" height="1913">
+  </section>
   <template id="before-proposal">
     <nav class="before-breadcrumb" aria-label="현재 위치"><button type="button" data-route="home">홈</button><span aria-hidden="true">›</span><span aria-current="page">여행 전</span></nav>
     <div class="before-intro">
