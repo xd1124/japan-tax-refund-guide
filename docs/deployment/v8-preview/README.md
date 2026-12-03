@@ -1,6 +1,6 @@
 # V8 전용 모바일 미리보기 배포 준비
 
-상태: **빌드·로컬 검증 완료, 별도 공개 저장소 생성 대기. 아직 공개 배포하지 않음.**
+상태: **별도 공개 저장소 생성·배포 설정 Push 완료. Pages 활성화 대기이며 아직 공개 배포하지 않음.**
 
 ## 선택한 방식
 
@@ -12,18 +12,22 @@
 | 원본 Pages 확인값 | `build_type: legacy`, `source.branch: main`, `source.path: /`, HTTPS 적용 |
 | 원본 main 확인값 | `74730468d101b0576fe65726659afe1c6ee9d4eb` |
 | V8 소스 | 원본 저장소 `feat/v8-redesign` |
-| 별도 게시 저장소 | `xd1124/japan-tax-refund-guide-v8-preview` — 아직 생성 안 됨 |
+| 별도 게시 저장소 | `xd1124/japan-tax-refund-guide-v8-preview` — 생성·Push 확인 |
 | 생성 후 예상 주소 | `https://xd1124.github.io/japan-tax-refund-guide-v8-preview/` — 현재 사용 가능한 링크가 아님 |
 
-GitHub 연결의 새 저장소 생성 API가 `403 Resource not accessible by integration`으로 거절됐다. 기존 저장소 접근과 별개인 생성 권한 문제다. 다른 인증 경로로 우회하지 않았으며 원본 Pages 설정도 변경하지 않았다.
+GitHub 연결의 새 저장소 생성 API가 `403 Resource not accessible by integration`으로 거절되어 사용자가 공개 저장소와 초기 README를 만들었다. 이후 원격 확인과 배포 설정 Push는 성공했다. 게시 저장소 커밋은 `0813f5e3f13f392cbe749080849e05d7d717098b`다. 기존 README 제목·초기 커밋을 보존했다.
+
+현재 차단점은 **새 저장소의 Pages 활성화 API도 같은 403으로 거절되는 것**이다. 사용자가 [새 저장소 Pages 설정](https://github.com/xd1124/japan-tax-refund-guide-v8-preview/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 한 번 선택해야 한다. 원본 저장소 설정은 변경하지 않는다. 설정 후 기존 워크플로를 수동 실행하여 배포와 공개 주소를 검증한다. 공개 사이트가 생성됐다고 간주하지 않는다.
+
+첫 Actions 실행 `47132039019`에서 의존성 설치·전체 테스트·캐시 검사·정적 빌드·아티팩트 업로드는 성공했다. `deploy` 작업은 `actions/configure-pages@v5` 단계에서 실패했고 게시 단계는 실행되지 않았다. 상세 로그 다운로드는 Cloud 네트워크에서 차단되어 읽지 못했으며, 작업·단계 결과는 GitHub API로 확인했다. Pages 설정 후 새 실행으로 검증을 이어간다.
 
 ## 처음 적용하는 순서
 
-1. 사용자가 기존 GitHub 계정 `xd1124`에서 **Public** 저장소 `japan-tax-refund-guide-v8-preview`를 만든다. README로 초기화하면 후속 설정이 간단하다. 별도 외부 서비스 가입은 필요 없다.
-2. Codex 연결이 새 저장소에 쓰기 가능한지 확인한다. 접근 대상이 선택된 저장소로 제한돼 있다면 사용자가 새 저장소를 연결 대상에 포함해야 한다. 권한 확인 전 Push를 반복하지 않는다.
+1. 사용자가 기존 GitHub 계정 `xd1124`에서 **Public** 저장소 `japan-tax-refund-guide-v8-preview`를 만든다. README 초기화와 함께 완료했다. 별도 외부 서비스 가입은 필요 없다.
+2. Codex 연결의 새 저장소 Push 성공을 확인했다. 이후 접근 권한이 바뀌면 확인하고, 거절된 Push를 반복하지 않는다.
 3. 원본 개발 브랜치의 이 준비 작업이 원격에 반영돼 있는지 확인한다. 새 게시 저장소의 기본 브랜치는 `main`으로 둔다. **여기서 main은 새 게시 저장소의 설정 브랜치이며 원본 운영 main이 아니다.**
 4. 새 저장소 **Settings → Pages → Build and deployment → Source**만 **GitHub Actions**로 설정한다. 비어 있는 저장소라면 먼저 이 폴더의 `publisher-README.md`를 새 저장소 README로 커밋한다. 원본 저장소의 Pages·Actions·웹훅·시크릿은 변경하지 않는다.
-5. 이 폴더의 `deploy.yml`을 새 게시 저장소의 `.github/workflows/deploy.yml`로 복사해 커밋·Push한다. 이 문서 폴더에 있는 YAML은 실행 중인 원본 워크플로가 아닌 적용용 템플릿이다.
+5. 이 폴더의 `deploy.yml`을 새 게시 저장소의 `.github/workflows/deploy.yml`로 복사해 커밋·Push했다. [첫 실행](https://github.com/xd1124/japan-tax-refund-guide-v8-preview/actions/runs/47132039019)이 등록됐다. Pages 설정 완료 후 필요 시 재실행한다. 이 문서 폴더의 YAML은 원본 저장소에서는 실행되지 않는다.
 6. 새 저장소 Actions에서 배포 성공과 실제 URL을 확인한다. 공개 주소에서 HTML/CSS/JS/이미지/폰트, 메뉴·계산·실제 환율 조회·검색·저장을 검증한 후에만 사용 가능한 모바일 주소로 안내한다.
 
 추가 시크릿은 필요하지 않다. 공개 원본을 읽기 전용으로 체크아웃하며 게시 저장소의 기본 `GITHUB_TOKEN`을 사용한다. Pages 배포 작업만 `pages: write`, `id-token: write`를 받는다.
@@ -65,7 +69,7 @@ npm run build:preview
 - 메뉴 이동, 상황별 하위 안내, 매장 검색, 수동 환율 계산(11,000엔·수수료 100엔·100엔당 950원 → 900엔·8,550원), 체크 저장·재로드·초기화, 초보 가이드·업데이트 열기, 기존 이미지·Pretendard 3종 로딩을 확인했다.
 - 실제 환율 API는 Cloud Python 요청에서 HTTP 200을 확인했으나, Chromium은 `net::ERR_CERT_AUTHORITY_INVALID`로 조회하지 못했다. 자동 환율의 성공·실패 로직은 회귀 테스트로 검증했고, **공개 배포 후 정상 브라우저에서 실제 조회를 다시 확인해야 한다.** 인증서 검증을 끄는 변경을 앱이나 배포 설정에 넣지 않았다.
 - 이번 로컬 서버에서도 기존 `favicon.ico` 404가 관찰됐다. 앱 자산 로딩과 무관하며 이 작업에서 앱 아이콘을 새로 추가하지 않았다.
-- 새 저장소·Pages 설정·Actions의 실제 실행·공개 HTTPS 리소스·실제 스마트폰 접속은 아직 검증하지 못했다. 예상 주소를 정상 작동하는 주소로 안내하지 않는다.
+- 새 저장소 생성·원격 커밋·Actions 빌드 성공을 확인했다. Pages 설정 단계는 실패했고 공개 배포·공개 HTTPS 리소스·실제 스마트폰 접속은 아직 검증하지 못했다. 예상 주소를 정상 작동하는 주소로 안내하지 않는다.
 
 ## 근거
 

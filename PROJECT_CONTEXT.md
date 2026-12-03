@@ -5,7 +5,8 @@
 ## 현재 상태: 메인·메뉴 스마트폰 미리보기 준비 · 여행 전 설계 보류
 
 - 사용자가 상세 리디자인을 계속하기 전에 현재 메인·메뉴를 실제 스마트폰에서 검토할 수 있는 별도 V8 미리보기 사이트를 요청했다. 원본 main·V7 Pages를 유지하는 별도 게시 저장소 방식만 준비한다. 기존 운영 배포 금지의 예외는 이 검토 전용 사이트에 한정한다.
-- 현재 빌드 스크립트와 게시 저장소용 Actions 템플릿을 준비했고 공개 배포는 대기 중이다. 새 저장소 생성 요청이 GitHub 연결 권한 오류 `403 Resource not accessible by integration`으로 거절됐다. 사용자가 공개 저장소 `xd1124/japan-tax-refund-guide-v8-preview`를 만든 뒤 연결의 쓰기 권한을 확인해야 한다. 실제 사이트·정상 접속 URL을 아직 확보하지 못했다.
+- 사용자가 공개 저장소 `xd1124/japan-tax-refund-guide-v8-preview`를 생성했다. 기존 README·초기 커밋을 보존하고 별도 게시 저장소에 배포 설정을 `0813f5e`로 커밋·Push했다. 새 저장소의 Pages 활성화 API가 `403 Resource not accessible by integration`으로 거절되어 사용자가 해당 저장소 Pages의 Source를 GitHub Actions로 선택해야 한다. 원본 운영 Pages는 건드리지 않았으며 실제 사이트·정상 접속 URL은 아직 확보하지 못했다.
+- 첫 Actions 실행 `47132039019`의 전체 테스트·캐시 검사·빌드·아티팩트 업로드는 성공했다. 배포는 `configure-pages` 단계에서 실패했고 실제 게시 단계는 실행되지 않았다. 사용자 Pages 설정 후 새 실행과 공개 주소 검증이 필요하다.
 - [적용 절차·검증 기록](docs/deployment/v8-preview/README.md)을 따른다. `npm run build:preview`는 앱·데이터·폰트를 `dist/v8-preview/`에 복사하고 생성물에만 Preview 표시·검색 제외·저장 키 분리·캐시 갱신을 적용한다. 원본 앱 소스·데이터·폰트·Pages 설정은 바꾸지 않았다. 미승인 여행 전 시안은 배포 대상에서 제외한다.
 - 전체 테스트 54개(기존 52 + 패키징·V7 저장 상태 분리 2) 통과. 하위 경로에서 Chromium 320·360·390·430·1440px, 메뉴·상황별 이동·검색·수동 환율 계산·체크 저장 분리·기존 이미지·웹폰트 로딩을 확인했다. 실제 환율 API는 Python HTTP 200이나 Cloud Chromium의 인증서 신뢰 오류로 실제 조회 확인은 제한됐다. 공개 배포 후 재확인하며 실제 스마트폰 검토도 남아 있다.
 
