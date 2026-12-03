@@ -1,6 +1,6 @@
-# V8 전용 모바일 미리보기 배포 준비
+# V8 전용 모바일 미리보기 배포·진단 기록
 
-상태: **별도 공개 저장소 생성·배포 설정 Push 완료. Pages 활성화 대기이며 아직 공개 배포하지 않음.**
+상태: **별도 GitHub Pages 배포 성공. Cloud의 외부 도메인 제한으로 공개 화면 직접 검증 및 실제 스마트폰 검토는 남아 있음.**
 
 ## 선택한 방식
 
@@ -13,15 +13,23 @@
 | 원본 main 확인값 | `74730468d101b0576fe65726659afe1c6ee9d4eb` |
 | V8 소스 | 원본 저장소 `feat/v8-redesign` |
 | 별도 게시 저장소 | `xd1124/japan-tax-refund-guide-v8-preview` — 생성·Push 확인 |
-| 생성 후 예상 주소 | `https://xd1124.github.io/japan-tax-refund-guide-v8-preview/` — 현재 사용 가능한 링크가 아님 |
+| 배포 주소 | `https://xd1124.github.io/japan-tax-refund-guide-v8-preview/` — GitHub 게시 성공, Cloud에서 공개 응답 직접 검사는 제한됨 |
 
 GitHub 연결의 새 저장소 생성 API가 `403 Resource not accessible by integration`으로 거절되어 사용자가 공개 저장소와 초기 README를 만들었다. 이후 원격 확인과 배포 설정 Push는 성공했다. 게시 저장소 커밋은 `0813f5e3f13f392cbe749080849e05d7d717098b`다. 기존 README 제목·초기 커밋을 보존했다.
 
-현재 차단점은 **새 저장소의 Pages 활성화 API도 같은 403으로 거절되는 것**이다. 사용자가 [새 저장소 Pages 설정](https://github.com/xd1124/japan-tax-refund-guide-v8-preview/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 한 번 선택해야 한다. 원본 저장소 설정은 변경하지 않는다. 설정 후 기존 워크플로를 수동 실행하여 배포와 공개 주소를 검증한다. 공개 사이트가 생성됐다고 간주하지 않는다.
+새 저장소의 Pages 활성화 API도 같은 403으로 거절됐다. 이후 사용자가 [새 저장소 Pages 설정](https://github.com/xd1124/japan-tax-refund-guide-v8-preview/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 선택했다. API로 `build_type: workflow`와 HTTPS 적용을 확인했고 원본 운영 Pages 설정은 유지했다.
 
-첫 Actions 실행 `47132039019`에서 의존성 설치·전체 테스트·캐시 검사·정적 빌드·아티팩트 업로드는 성공했다. `deploy` 작업은 `actions/configure-pages@v5` 단계에서 실패했고 게시 단계는 실행되지 않았다. 상세 로그 다운로드는 Cloud 네트워크에서 차단되어 읽지 못했으며, 작업·단계 결과는 GitHub API로 확인했다. Pages 설정 후 새 실행으로 검증을 이어간다.
+첫 Actions 실행 `47132039019`에서 빌드는 성공했지만 `configure-pages` 단계가 실패했다. 사용자 설정 후 [재실행 47133074932](https://github.com/xd1124/japan-tax-refund-guide-v8-preview/actions/runs/47133074932)는 **테스트·캐시 검사·빌드·업로드·Pages 게시 모두 성공**했다. GitHub 배포 ID는 `8259742282`, 게시 설정 커밋은 `0813f5e`다. 실행 당시 원본 개발 브랜치는 `9899dd3`였으며 공개 메타데이터를 직접 읽어 소스 SHA를 대조하는 검사는 아직 하지 못했다.
 
-## 처음 적용하는 순서
+### 403·409·503의 구분
+
+- GitHub의 `Resource not accessible by integration` 403: `GET /user/installations`에서 `chatgpt-codex-connector`의 설치 권한을 확인했다. 저장소 범위는 `all`, 설치 중지 상태는 없으며 `contents`, `actions`, `workflows` 쓰기는 허용되지만 `administration`, `pages` 권한은 목록에 없다. 계정 자체의 저장소 관리자 권한과 연동 앱의 허용 범위는 다르다. 사용자가 실행 승인 알림을 놓친 사례로 볼 근거가 없으며 GitHub 연동 권한 제한에 해당한다. 별도 사용자 승인 요청이나 자동 승인 거절 응답으로 발생한 오류가 아니다.
+- 이전 `409 environment_offline: Environment is not connected`: 당시 오류 메시지가 Cloud 연결 단절을 명시한다. GitHub 저장소 생성·Pages 권한과는 다른 계층의 오류다.
+- 이전 미리보기 503: Cloud 프록시가 앱에 정상 연결하지 못한 현상으로 볼 수 있으나, 당시 서버·프록시 기록이 없어 정확한 원인을 확정하지 않는다. 포트 등록만이 원인이었다고 단정하지 않는다.
+- 현재 Cloud: 동일 환경에서 `running`, `connected`, `observations_current: true`, `failure: null`을 확인했다. 3000의 원본 앱과 8765의 미리보기 빌드는 내부 HTTP 200이다. 미커밋 구현 소실이나 Cloud 초기화는 발생하지 않았다.
+- 현재 외부 주소 검사: `xd1124.github.io` 및 Cloud 미리보기 프록시 주소에 대한 셸 요청은 `Tunnel connection failed: 403 Forbidden`으로 차단된다. Cloud의 제한된 외부 도메인 정책에 따른 별도 403이며, 공개 사이트가 GitHub API의 권한 오류를 반환했다는 뜻이 아니다. 따라서 사용자 기기에서의 HTTP 응답·렌더링은 아직 확인하지 못했다. 네트워크 제한을 우회하거나 환경 설정을 변경하지 않았다.
+
+## 처음 적용하는 순서 (1~5 완료, 공개 화면 검증은 별도)
 
 1. 사용자가 기존 GitHub 계정 `xd1124`에서 **Public** 저장소 `japan-tax-refund-guide-v8-preview`를 만든다. README 초기화와 함께 완료했다. 별도 외부 서비스 가입은 필요 없다.
 2. Codex 연결의 새 저장소 Push 성공을 확인했다. 이후 접근 권한이 바뀌면 확인하고, 거절된 Push를 반복하지 않는다.
@@ -69,7 +77,7 @@ npm run build:preview
 - 메뉴 이동, 상황별 하위 안내, 매장 검색, 수동 환율 계산(11,000엔·수수료 100엔·100엔당 950원 → 900엔·8,550원), 체크 저장·재로드·초기화, 초보 가이드·업데이트 열기, 기존 이미지·Pretendard 3종 로딩을 확인했다.
 - 실제 환율 API는 Cloud Python 요청에서 HTTP 200을 확인했으나, Chromium은 `net::ERR_CERT_AUTHORITY_INVALID`로 조회하지 못했다. 자동 환율의 성공·실패 로직은 회귀 테스트로 검증했고, **공개 배포 후 정상 브라우저에서 실제 조회를 다시 확인해야 한다.** 인증서 검증을 끄는 변경을 앱이나 배포 설정에 넣지 않았다.
 - 이번 로컬 서버에서도 기존 `favicon.ico` 404가 관찰됐다. 앱 자산 로딩과 무관하며 이 작업에서 앱 아이콘을 새로 추가하지 않았다.
-- 새 저장소 생성·원격 커밋·Actions 빌드 성공을 확인했다. Pages 설정 단계는 실패했고 공개 배포·공개 HTTPS 리소스·실제 스마트폰 접속은 아직 검증하지 못했다. 예상 주소를 정상 작동하는 주소로 안내하지 않는다.
+- 새 저장소 생성·원격 커밋·사용자 Pages 설정 및 Actions의 전체 배포 성공을 확인했다. 공개 HTTPS 응답·리소스·실제 스마트폰 접속 검증은 Cloud 도메인 제한 때문에 남아 있다. GitHub 배포 성공과 실제 사용자 브라우저 검증을 구분한다.
 
 ## 근거
 

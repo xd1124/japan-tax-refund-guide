@@ -23,7 +23,7 @@ V8은 `feat/v8-redesign`에서 진행합니다. 메인과 햄버거 메뉴는 �
 
 Cloud에서는 `HOST=0.0.0.0 PORT=3000 npm run dev`로 시작하고 환경의 HTTP Previews에 3000을 등록합니다. 제공된 개인용 미리보기 주소의 `/japan-tax-refund-guide/` 경로를 사용합니다. 기본 로컬 실행 주소는 위와 같습니다. 폰트는 [Pretendard v1.3.9](assets/fonts/pretendard/README.md)를 자체 제공하며 새 운영 의존성은 없습니다.
 
-실제 스마트폰 검토를 위한 **별도 V8 전용 GitHub Pages 미리보기**의 저장소 생성·배포 설정 Push를 완료했습니다. 원본 운영 배포 금지의 예외는 이 검토 전용 사이트에만 적용합니다. `npm run build:preview`로 `dist/v8-preview/`를 생성하며 원본 앱을 수정하지 않습니다. 새 저장소의 Pages 활성화 권한이 없어 공개 배포는 대기 중이며 사용자가 Source를 GitHub Actions로 설정해야 합니다. [적용 절차·배포 템플릿·검증 결과](docs/deployment/v8-preview/README.md)를 참고하세요.
+실제 스마트폰 검토를 위한 [별도 V8 전용 미리보기](https://xd1124.github.io/japan-tax-refund-guide-v8-preview/)의 GitHub Pages 배포가 성공했습니다. 원본 운영 배포 금지의 예외는 이 검토 전용 사이트에만 적용합니다. `npm run build:preview`로 `dist/v8-preview/`를 생성하며 원본 앱을 수정하지 않습니다. Cloud의 외부 도메인 제한으로 공개 화면 직접 검증은 남아 있습니다. [적용 절차·배포 기록·권한 진단](docs/deployment/v8-preview/README.md)을 참고하세요.
 
 ## 구조 변경 전후
 
