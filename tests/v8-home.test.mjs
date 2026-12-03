@@ -28,17 +28,17 @@ test("두 도구·다섯 상황이 기존 화면의 정확한 하위 상태로 �
   }
 });
 
-test("임시 메뉴의 모든 기존 목적지와 업데이트 접근, 선택 시 접힘", () => {
+test("모달 메뉴의 모든 기존 목적지와 업데이트 접근, 선택 시 닫힘", () => {
   const { document: d, click } = boot();
   const menu = d.getElementById('site-menu');
   const toggle = d.getElementById('site-menu-toggle');
-  assert.equal(menu.hidden, true);
+  assert.equal(menu.open, false);
   for (const page of ['home', 'before', 'afterbuy', 'beforehome', 'summary', 'stores', 'faq', 'checklist', 'services']) {
     click('#site-menu-toggle');
     assert.equal(toggle.getAttribute('aria-expanded'), 'true');
     click(`#site-menu [data-route="${page}"]`);
     assert.equal(d.querySelector('.page.on').id, page);
-    assert.equal(menu.hidden, true);
+    assert.equal(menu.open, false);
     assert.equal(toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(d.querySelector(`#site-menu [data-route="${page}"]`).getAttribute('aria-current'), 'page');
   }
@@ -46,16 +46,16 @@ test("임시 메뉴의 모든 기존 목적지와 업데이트 접근, 선택 �
   click('#changelog-open');
   assert.equal(d.getElementById('changelog-dialog').open, true);
   click('#changelog-close');
-  assert.equal(menu.hidden, false, '닫은 뒤 원래 업데이트 버튼에 접근 가능');
+  assert.equal(menu.open, false, '업데이트 대화상자로 이동할 때 메뉴는 닫힘');
 });
 
-test("키보드 Escape로 임시 메뉴를 닫고 토글 상태 복원", () => {
+test("키보드 Escape로 메뉴를 닫고 토글 상태 복원", () => {
   const { document: d, domWindow, click } = boot();
   click('#site-menu-toggle');
   const escape = new domWindow.Event('keydown', { bubbles: true });
   escape.key = 'Escape';
-  d.dispatchEvent(escape);
-  assert.equal(d.getElementById('site-menu').hidden, true);
+  d.getElementById('site-menu').dispatchEvent(escape);
+  assert.equal(d.getElementById('site-menu').open, false);
   assert.equal(d.getElementById('site-menu-toggle').getAttribute('aria-expanded'), 'false');
 });
 

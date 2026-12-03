@@ -2,6 +2,7 @@ export function initChangelog(document, changelogEntries) {
   const dialog = document.getElementById("changelog-dialog"),
     open = document.getElementById("changelog-open"),
     list = document.getElementById("changelog-list");
+  let returnFocus = open;
   changelogEntries.forEach((entry) => {
     const article = document.createElement("article");
     article.className = "changelog-item";
@@ -21,7 +22,11 @@ export function initChangelog(document, changelogEntries) {
     });
     list.append(article);
   });
-  open.addEventListener("click", () => dialog.showModal());
+  function show(returnTarget = open) {
+    returnFocus = returnTarget;
+    dialog.showModal();
+    document.getElementById("changelog-close").focus();
+  }
   document
     .getElementById("changelog-close")
     .addEventListener("click", () => dialog.close());
@@ -36,5 +41,6 @@ export function initChangelog(document, changelogEntries) {
     )
       dialog.close();
   });
-  dialog.addEventListener("close", () => open.focus());
+  dialog.addEventListener("close", () => returnFocus.focus({ preventScroll: true }));
+  return { open: show };
 }

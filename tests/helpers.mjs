@@ -87,6 +87,7 @@ export function boot({
   });
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
   for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.open = false;
   dialog.showModal = () => {
     dialog.open = true;
   };

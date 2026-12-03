@@ -19,7 +19,7 @@ npm run dev
 
 미리보기는 `http://127.0.0.1:8765/japan-tax-refund-guide/`입니다. ES 모듈은 `file://` 대신 HTTP로 열어야 합니다. 테스트는 `.git`이나 과거 커밋 없이 소스 ZIP만으로 실행됩니다.
 
-V8은 `feat/v8-redesign`에서 공통 디자인 시스템·메인 미리보기를 구현하고 사용자 검토를 기다리고 있습니다. [디자인 시스템](DESIGN_SYSTEM.md), [V8 개발 계획](V8_PLAN.md), [최신 인수인계](PROJECT_CONTEXT.md)를 먼저 확인합니다. 사용자가 승인한 현재 구현의 보존용 중간 체크포인트는 검증 후 커밋·Push합니다. 이는 디자인 최종 승인이나 V8 개발 완료를 의미하지 않으며, 전체 V8 완료 및 사용자 최종 승인 전 main 병합·배포는 금지합니다. 과거 PR #1은 병합 완료된 이력입니다.
+V8은 `feat/v8-redesign`에서 진행합니다. 기존 메인 디자인은 사용자 승인됐고, 현재 햄버거 메뉴·공통 네비게이션 구현본의 사용자 검토를 기다리고 있습니다. [디자인 시스템](DESIGN_SYSTEM.md), [V8 개발 계획](V8_PLAN.md), [최신 인수인계](PROJECT_CONTEXT.md)를 먼저 확인합니다. 검증 후 보존용 커밋·Push는 허용되지만 메뉴 디자인 최종 승인이나 V8 개발 완료를 의미하지 않습니다. 전체 V8 완료 및 사용자 최종 승인 전 main 병합·배포는 금지합니다. 과거 PR #1은 병합 완료된 이력입니다.
 
 Cloud에서는 `HOST=0.0.0.0 PORT=3000 npm run dev`로 시작하고 환경의 HTTP Previews에 3000을 등록합니다. 제공된 개인용 미리보기 주소의 `/japan-tax-refund-guide/` 경로를 사용합니다. 기본 로컬 실행 주소는 위와 같습니다. 폰트는 [Pretendard v1.3.9](assets/fonts/pretendard/README.md)를 자체 제공하며 새 운영 의존성은 없습니다.
 

@@ -32,49 +32,6 @@
   border-radius: 5px;
 }
 .site-logo .v8-icon { width: 21px; height: 21px; }
-.site-menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: var(--touch-size);
-  flex: none;
-  padding: 6px 0 6px 8px;
-  background: none;
-  border: 0;
-  color: var(--color-text);
-  font-size: .9375rem;
-}
-.site-menu-toggle .v8-icon { width: 20px; height: 20px; }
-.site-menu {
-  max-width: 1160px;
-  margin: auto;
-  padding: var(--space-3) var(--page-gutter) var(--space-4);
-  border-top: 1px solid var(--color-divider);
-  display: flex;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.site-menu button, .site-menu #changelog-open {
-  min-height: var(--touch-size);
-  padding: 10px 12px;
-  font-size: .9375rem;
-  line-height: 1.5;
-  white-space: normal;
-  color: var(--color-text);
-  text-align: left;
-}
-.site-menu #home-check-count {
-  display: inline-block;
-  margin-left: var(--space-2);
-  font-size: var(--text-caption);
-  color: var(--color-muted);
-  font-weight: 400;
-}
-.site-menu button:hover, .site-menu button.active,
-.site-menu-toggle:hover { background: var(--color-surface-soft); }
-.site-menu-toggle:active, .site-menu button:active { color: var(--color-brand); }
 body:has(#home.on) { padding-bottom: 0; }
 .wrap:has(#home.on) {
   max-width: 1160px;
