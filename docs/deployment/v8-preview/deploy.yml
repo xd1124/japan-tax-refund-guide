@@ -1,0 +1,81 @@
+name: Update V8 preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v8-preview-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.revision.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: xd1124/japan-tax-refund-guide
+          ref: feat/v8-redesign
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the source revision
+        id: revision
+        env:
+          FORCE_PUBLISH: ${{ github.event_name != 'schedule' }}
+          PREVIEW_URL: https://xd1124.github.io/japan-tax-refund-guide-v8-preview/
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const sha = execFileSync('git', ['-C', 'source', 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
+          let published = null;
+          try {
+            const response = await fetch(new URL('preview-build.json?run=' + process.env.GITHUB_RUN_ID, process.env.PREVIEW_URL), {signal: AbortSignal.timeout(15000)});
+            if (response.ok) published = (await response.json()).sourceCommit;
+          } catch { /* A missing or unreachable previous build needs a fresh deployment. */ }
+          const changed = process.env.FORCE_PUBLISH === 'true' || published !== sha;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `sha=${sha}\nchanged=${changed}\n`);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Source: \`${sha}\`\n\nPublish: ${changed}\n`);
+          NODE
+      - name: Validate and build the isolated preview
+        if: steps.revision.outputs.changed == 'true'
+        env:
+          V8_SOURCE_SHA: ${{ steps.revision.outputs.sha }}
+        run: |
+          npm ci --prefix source
+          npm test --prefix source
+          npm run cache:check --prefix source
+          npm run build:preview --prefix source
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.revision.outputs.changed == 'true'
+        with:
+          path: source/dist/v8-preview
+          retention-days: 1
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish the V8 preview
+        id: deployment
+        uses: actions/deploy-pages@v4

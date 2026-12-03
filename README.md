@@ -23,6 +23,8 @@ V8은 `feat/v8-redesign`에서 진행합니다. 메인과 햄버거 메뉴는 �
 
 Cloud에서는 `HOST=0.0.0.0 PORT=3000 npm run dev`로 시작하고 환경의 HTTP Previews에 3000을 등록합니다. 제공된 개인용 미리보기 주소의 `/japan-tax-refund-guide/` 경로를 사용합니다. 기본 로컬 실행 주소는 위와 같습니다. 폰트는 [Pretendard v1.3.9](assets/fonts/pretendard/README.md)를 자체 제공하며 새 운영 의존성은 없습니다.
 
+실제 스마트폰 검토를 위해 사용자가 요청한 **별도 V8 전용 GitHub Pages 미리보기**를 준비했습니다. 원본 운영 배포 금지의 예외는 이 검토 전용 사이트에만 적용합니다. `npm run build:preview`로 `dist/v8-preview/`를 생성하며 원본 앱을 수정하지 않습니다. 현재 새 공개 저장소 생성 권한이 없어 공개 배포는 대기 중입니다. [적용 절차·배포 템플릿·검증 결과](docs/deployment/v8-preview/README.md)를 참고하세요.
+
 ## 구조 변경 전후
 
 | 이전 | 현재 |
@@ -92,7 +94,7 @@ Cloud에서는 `HOST=0.0.0.0 PORT=3000 npm run dev`로 시작하고 환경의 HT
 
 코드·스타일·데이터 수정 후 `npm run cache`를 실행합니다. HTML 자산 URL과 모듈 import를 전체 내용 기반 버전으로 갱신하며 번들링하지 않습니다. 갱신된 참조도 커밋합니다. `npm run cache:check`는 누락을 검사합니다. 데이터에서 직접 참조하는 이미지 교체 시에는 새 파일명을 사용합니다.
 
-모든 자산은 GitHub Pages 하위 경로에서 동작하는 상대 경로입니다. `scripts/serve.mjs`도 동일한 하위 경로를 지원합니다. 빌드 단계나 서비스 워커는 없습니다.
+모든 자산은 GitHub Pages 하위 경로에서 동작하는 상대 경로입니다. `scripts/serve.mjs`도 동일한 하위 경로를 지원합니다. 운영 사이트에는 빌드 단계나 서비스 워커가 없습니다. V8 별도 미리보기용으로만 표식·저장값 분리·자산 버전을 적용하는 정적 패키징 단계를 둡니다.
 
 ## 남은 제약
 

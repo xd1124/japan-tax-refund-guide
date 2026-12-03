@@ -10,6 +10,7 @@
     "test:fx": "node --test tests/calculator.test.mjs",
     "cache": "node scripts/version-assets.mjs",
     "cache:check": "node scripts/version-assets.mjs --check",
+    "build:preview": "node scripts/build-v8-preview.mjs",
     "dev": "node scripts/serve.mjs"
   },
   "devDependencies": {
