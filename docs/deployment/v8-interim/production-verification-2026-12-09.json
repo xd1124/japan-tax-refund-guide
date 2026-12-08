@@ -1,0 +1,307 @@
+{
+  "checkedDate": "2026-12-09",
+  "timezone": "Asia/Seoul",
+  "productionUrl": "https://xd1124.github.io/japan-tax-refund-guide/",
+  "mergeCommit": "40a8a5c9a82cc0806b7032582ea11f3a0d9c1162",
+  "pagesRun": 48093392910,
+  "pagesConclusion": "success",
+  "cacheVersion": "7fb3b6ef85e5",
+  "unqueriedRootMatchesSource": true,
+  "files": [
+    {
+      "path": "index.html",
+      "status": "200",
+      "matches": true,
+      "sha256": "44b9225a368d589296fbca193e1e495f2568ab18926f4a9196885745240a3bff",
+      "error": ""
+    },
+    {
+      "path": "data/stores.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "25483a3a90980fed86c99400f49116b88a939aa2ba60e0d97316adb5e8299e6c",
+      "error": ""
+    },
+    {
+      "path": "data/cash-refunds.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "c16d7b1cc73f717b1311a4009107f16d48cf14d52bc4a5793cf856645dfe89c9",
+      "error": ""
+    },
+    {
+      "path": "data/refund-details.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "e816d8cf65c39b2cbd2117a7974860811f3df5937f390ed77735c7d567841745",
+      "error": ""
+    },
+    {
+      "path": "data/checklist.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "3632fdf1e6d2d8dd062a3444b5f3596eb772682a89011538fdc8c703bba221f4",
+      "error": ""
+    },
+    {
+      "path": "data/changelog.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "8bb74dcd1a32d92214a263815d76193d4c5a59e3d999e5e8288822907c137460",
+      "error": ""
+    },
+    {
+      "path": "data/providers.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "84f426bc4a87f533d404868a140fa224d54079135ab803bc82cff1edcb5b0bd8",
+      "error": ""
+    },
+    {
+      "path": "data/guides.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "ce1ab8f07ba72f0b9f77c9e1756099364c745866967009e90c4a4bc220d6626b",
+      "error": ""
+    },
+    {
+      "path": "assets/css/calculator.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "308a271b2b83fd54b538a011e9cafd44ad4a35b42665e2376bac1b66a4d893a6",
+      "error": ""
+    },
+    {
+      "path": "assets/css/checklist.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "476dec839fea22505aa8450a8ea79005d283fad65ef67a66e8270300aa770c15",
+      "error": ""
+    },
+    {
+      "path": "assets/css/menu.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "868104b3853f0ec8a05f8c348921d4f8dc8e99b6cd5cc9020d75b11432c6bc20",
+      "error": ""
+    },
+    {
+      "path": "assets/css/home.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "48920dbeef32787ba9063dc5869a80d76684f2105bb5dd89d0109fb4c1792aab",
+      "error": ""
+    },
+    {
+      "path": "assets/css/stores.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "d2d243fcbf98f958c1d643be5c8a0f671986abcf35b22748e141b22014ed3b0e",
+      "error": ""
+    },
+    {
+      "path": "assets/css/changelog.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "3f089f14d69f78037720ae93a0a70ce07c640325ab19548c1cfa8951052498f4",
+      "error": ""
+    },
+    {
+      "path": "assets/css/guides.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "2ea3bd36827b74855a34779210d75de8388e66cf05e34b10e6d702984d6bee41",
+      "error": ""
+    },
+    {
+      "path": "assets/css/base.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "1768d6ef4304c6e74e428a9915db45d717748b04d4753a078979193b2874c541",
+      "error": ""
+    },
+    {
+      "path": "assets/css/design-system.css",
+      "status": "200",
+      "matches": true,
+      "sha256": "85a51f4de76f8fe49fb1df12215f427f98db836db6a4a155ff4da9e8107cb547",
+      "error": ""
+    },
+    {
+      "path": "assets/images/airport-1.jpg",
+      "status": "200",
+      "matches": true,
+      "sha256": "4592875005302947d4a0e64be32ed7c53e3934a4809064b357607e49825f7164",
+      "error": ""
+    },
+    {
+      "path": "assets/images/registration-email.png",
+      "status": "200",
+      "matches": true,
+      "sha256": "d8555e63f829a68190a2bc59bcae5d3c7181def0d52db581d8bdb57f438af2c0",
+      "error": ""
+    },
+    {
+      "path": "assets/js/scroll.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "6f9dc4f2347b247aac70949a7783a5808e93f2a45da2bfbb62d018035ebd7bff",
+      "error": ""
+    },
+    {
+      "path": "assets/js/stores.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "d6920b3bfb0234343d0e7ccfabc18ff0141b949461b916f21f0519b108d4dceb",
+      "error": ""
+    },
+    {
+      "path": "assets/js/cash-refunds.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "eb408924a0368b76fa1f93f1fd519b29a7f7ad97b04551c7fbc2ed81f765f313",
+      "error": ""
+    },
+    {
+      "path": "assets/js/dom.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "62ea2da83e8f172a0452834c842f9a98a74a87c0fc2ff064e8605c9bd2ef04d9",
+      "error": ""
+    },
+    {
+      "path": "assets/js/menu.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "1a1d20dd464059a8191c906482ccfa2aae73d0d4572646dd4dbda29c9333506e",
+      "error": ""
+    },
+    {
+      "path": "assets/js/home.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "b14e6db38f39c9612c696b0b33e4db4b8a7ace56c08cb68e79007bd0696ccc5b",
+      "error": ""
+    },
+    {
+      "path": "assets/js/refund-receive.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "6b1a5ecf1e875365ca02c5506ab36605250d8826749a3c3b043b552d48836985",
+      "error": ""
+    },
+    {
+      "path": "assets/js/beginner.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "fea497f41176d2519d38934e8357b739f38cc5c2f4fb326dc4b21bcdabb6ed06",
+      "error": ""
+    },
+    {
+      "path": "assets/js/calculator.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "fbe07e579626e2589df97c4c13400fb09f44f7650aba180066ab776ec256bbf6",
+      "error": ""
+    },
+    {
+      "path": "assets/js/checklist.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "c17d02c7282ef5abc9942661c873c40ea22517f15eda4a0c0919bb4dac8bb07a",
+      "error": ""
+    },
+    {
+      "path": "assets/js/navigation.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "df7a7d9fdb81cda5ee44de30dd28df66d9a8656200a77245dbe3b888b6e8f894",
+      "error": ""
+    },
+    {
+      "path": "assets/js/app.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "fda36c502973f74875f6cba1a2ae052db754c9b736bd9b480747c31809244e87",
+      "error": ""
+    },
+    {
+      "path": "assets/js/storage.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "7bcbb2e14857a9841466b3aba9faaedacdc7ab2cc988bd3bbaa36585a3f4c0e8",
+      "error": ""
+    },
+    {
+      "path": "assets/js/changelog.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "4f4d4c549638647c34e3c34f5af6e7be986a86cae9184d530b2acae78b1ee647",
+      "error": ""
+    },
+    {
+      "path": "assets/js/providers.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "2ae3614cd5b22b5c03426a45dd6c0eb211e669b10dd83b74b852b90c7851df39",
+      "error": ""
+    },
+    {
+      "path": "assets/js/search.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "36216e86f39aa5da6ea2abbc53763184d123d7aa1878a0342a8cef787e79d4fb",
+      "error": ""
+    },
+    {
+      "path": "assets/js/guides.js",
+      "status": "200",
+      "matches": true,
+      "sha256": "47bd9aa82fe1ad1560228ee6734755406ca1d8c4554bd19fe0bb47f301c70a04",
+      "error": ""
+    },
+    {
+      "path": "assets/fonts/pretendard/Pretendard-Regular.subset.woff2",
+      "status": "200",
+      "matches": true,
+      "sha256": "01dd73155fdfab7ce9b25224523e85a96927e21aef97f21957d41f1bfa7e3878",
+      "error": ""
+    },
+    {
+      "path": "assets/fonts/pretendard/LICENSE.txt",
+      "status": "200",
+      "matches": true,
+      "sha256": "3b8ac478fa32708ecd929cd7eae8cc32aba1710ca8ec95386d0db9db89ce57dd",
+      "error": ""
+    },
+    {
+      "path": "assets/fonts/pretendard/Pretendard-Bold.subset.woff2",
+      "status": "200",
+      "matches": true,
+      "sha256": "78eb71c33101ee7d4f8d1b777d193a12d00f8a296e712a8c417cf27abe946397",
+      "error": ""
+    },
+    {
+      "path": "assets/fonts/pretendard/Pretendard-SemiBold.subset.woff2",
+      "status": "200",
+      "matches": true,
+      "sha256": "4247dc5e260b92640c2cbd0e75091154647b71e1d5884116655e2903468c54cc",
+      "error": ""
+    },
+    {
+      "path": "assets/fonts/pretendard/README.md",
+      "status": "200",
+      "matches": true,
+      "sha256": "db4a14c0db15eaff15eff093ece28bc8c5c0e8ea6ca83913b81c6ce4345025cc",
+      "error": ""
+    }
+  ],
+  "excludedHttp404": [
+    "docs/reference/v8/before-design/preview.html",
+    "scripts/build-v8-preview.mjs",
+    "tests/v8-home.test.mjs",
+    "AGENTS.md",
+    "dist/v8-preview/index.html"
+  ],
+  "browserLimitation": "Cloud Chromium direct HTTPS navigation fails with ERR_CERT_AUTHORITY_INVALID; TLS verification was not disabled. Local production artifact browser tests passed."
+}
