@@ -1,20 +1,20 @@
-import { stores } from "../../data/stores.js?v=46645d94895d";
-import { providers } from "../../data/providers.js?v=46645d94895d";
-import { guideContent } from "../../data/guides.js?v=46645d94895d";
-import { checklistItems } from "../../data/checklist.js?v=46645d94895d";
-import { changelogEntries } from "../../data/changelog.js?v=46645d94895d";
-import { initNavigation } from "./navigation.js?v=46645d94895d";
-import { initProviders } from "./providers.js?v=46645d94895d";
-import { initGuides } from "./guides.js?v=46645d94895d";
-import { initChecklist } from "./checklist.js?v=46645d94895d";
-import { initCalculator } from "./calculator.js?v=46645d94895d";
-import { initStoreFinder } from "./stores.js?v=46645d94895d";
-import { initScrollControls } from "./scroll.js?v=46645d94895d";
-import { initChangelog } from "./changelog.js?v=46645d94895d";
+import { stores } from "../../data/stores.js?v=7fb3b6ef85e5";
+import { providers } from "../../data/providers.js?v=7fb3b6ef85e5";
+import { guideContent } from "../../data/guides.js?v=7fb3b6ef85e5";
+import { checklistItems } from "../../data/checklist.js?v=7fb3b6ef85e5";
+import { changelogEntries } from "../../data/changelog.js?v=7fb3b6ef85e5";
+import { initNavigation } from "./navigation.js?v=7fb3b6ef85e5";
+import { initProviders } from "./providers.js?v=7fb3b6ef85e5";
+import { initGuides } from "./guides.js?v=7fb3b6ef85e5";
+import { initChecklist } from "./checklist.js?v=7fb3b6ef85e5";
+import { initCalculator } from "./calculator.js?v=7fb3b6ef85e5";
+import { initStoreFinder } from "./stores.js?v=7fb3b6ef85e5";
+import { initScrollControls } from "./scroll.js?v=7fb3b6ef85e5";
+import { initChangelog } from "./changelog.js?v=7fb3b6ef85e5";
 
-import { initBeginner } from "./beginner.js?v=46645d94895d";
-import { initHome } from "./home.js?v=46645d94895d";
-import { initMenu } from "./menu.js?v=46645d94895d";
+import { initBeginner } from "./beginner.js?v=7fb3b6ef85e5";
+import { initHome } from "./home.js?v=7fb3b6ef85e5";
+import { initMenu } from "./menu.js?v=7fb3b6ef85e5";
 
 const initialized = new WeakMap();
 export function initApp(document, window, data = {}) {

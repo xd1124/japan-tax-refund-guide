@@ -1,6 +1,14 @@
 // Reviewed content only. Unknown values must remain null or unknown.
 export const changelogEntries = [
 {
+  "date": "2026.12.09",
+  "version": "v2.0",
+  "summary": [
+    "메인을 여행 전·쇼핑할 때·귀국 전 안내와 환급금 확인으로 정리하고, 상단 도구와 전체 메뉴를 개선했습니다.",
+    "공식 자료를 다시 확인해 제도 안내 확인일과 업체별 환급 조건을 갱신했습니다. PIE VAT 출금 수수료와 OceanRefund 지급 예상 기간을 보완했습니다."
+  ]
+},
+{
   "date": "2026.12.03",
   "version": "v1.9",
   "summary": [

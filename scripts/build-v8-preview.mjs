@@ -29,7 +29,7 @@ export function buildPreview({
   if (!html.includes('</header>') || !html.includes('</head>')) throw new Error('App shell changed.');
   html = html.replace(/<title>[^<]*<\/title>/, '<title>V8 Preview · 일본 면세 가이드</title>')
     .replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n    <link rel="stylesheet" href="assets/css/preview.css" />\n  </head>')
-    .replace('</header>', '</header>\n    <aside class="v8-preview-notice" aria-label="미리보기 안내"><span><strong>V8 Preview</strong> · 검토용</span><a href="https://xd1124.github.io/japan-tax-refund-guide/" target="_blank" rel="noopener noreferrer">V7 운영 사이트 ↗</a></aside>');
+    .replace('</header>', '</header>\n    <aside class="v8-preview-notice" aria-label="미리보기 안내"><span><strong>V8 Preview</strong> · 검토용</span><a href="https://xd1124.github.io/japan-tax-refund-guide/" target="_blank" rel="noopener noreferrer">운영 사이트 ↗</a></aside>');
   fs.writeFileSync(path.join(target, 'index.html'), html);
   fs.writeFileSync(path.join(target, 'assets/css/preview.css'), `.v8-preview-notice {
   display: flex;
