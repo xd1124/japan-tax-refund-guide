@@ -1,0 +1,16 @@
+# Preserve the existing main/root GitHub Pages (Jekyll) publishing method.
+# Development references remain in Git but must not be copied into the public site.
+exclude:
+  - docs
+  - scripts
+  - tests
+  - node_modules
+  - dist
+  - package.json
+  - package-lock.json
+  - AGENTS.md
+  - DESIGN_SYSTEM.md
+  - V8_PLAN.md
+  - PROJECT_CONTEXT.md
+  - README.md
+  - V6_REVIEW.md

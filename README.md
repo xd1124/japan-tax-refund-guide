@@ -17,7 +17,13 @@ npm run cache:check
 npm run dev
 ```
 
-미리보기는 `http://127.0.0.1:8765/japan-tax-refund-guide/`입니다. ES 모듈은 `file://` 대신 HTTP로 열어야 합니다. 테스트는 `.git`이나 과거 커밋 없이 소스 ZIP만으로 실행됩니다. 승인 전 Draft PR #1을 병합하거나 main에 push하지 않습니다.
+미리보기는 `http://127.0.0.1:8765/japan-tax-refund-guide/`입니다. ES 모듈은 `file://` 대신 HTTP로 열어야 합니다. 테스트는 `.git`이나 과거 커밋 없이 소스 ZIP만으로 실행됩니다.
+
+V8은 `feat/v8-redesign`에서 진행합니다. 현재 3단계 카드·환급금 확인으로 메인을 간결하게 정리하고 메인·공통 네비게이션의 중간 운영 배포를 준비했습니다. [중간 배포 검토 기록](docs/deployment/v8-interim/README.md)의 검증·포함/제외 범위·롤백을 먼저 확인합니다. 2026-12-09 사용자의 마지막 미리보기 확인·운영 배포 승인을 받아 v2.0으로 PR 병합과 기존 Pages 배포를 진행합니다. 후속 상세 화면에는 별도 승인 절차를 유지합니다. [여행 전 설계안](docs/reference/v8/before-design/README.md)은 여전히 미승인 상태로 앱 및 운영 산출물에서 제외하며 Git에는 보존합니다. [디자인 시스템](DESIGN_SYSTEM.md), [V8 개발 계획](V8_PLAN.md), [인수인계](PROJECT_CONTEXT.md)를 함께 참고합니다.
+
+Cloud에서는 `HOST=0.0.0.0 PORT=3000 npm run dev`로 시작하고 환경의 HTTP Previews에 3000을 등록합니다. 제공된 개인용 미리보기 주소의 `/japan-tax-refund-guide/` 경로를 사용합니다. 기본 로컬 실행 주소는 위와 같습니다. 폰트는 [Pretendard v1.3.9](assets/fonts/pretendard/README.md)를 자체 제공하며 새 운영 의존성은 없습니다.
+
+실제 스마트폰 검토를 위한 [별도 V8 전용 미리보기](https://xd1124.github.io/japan-tax-refund-guide-v8-preview/)의 GitHub Pages 배포가 성공했습니다. 2026-12-09 승인된 중간 운영 배포 이후에도 상세 화면 검토용으로 계속 유지합니다. `npm run build:preview`로 `dist/v8-preview/`를 생성하며 원본 앱을 수정하지 않습니다. Cloud의 외부 도메인 제한으로 공개 화면 직접 검증은 남아 있습니다. [적용 절차·배포 기록·권한 진단](docs/deployment/v8-preview/README.md)을 참고하세요.
 
 ## 구조 변경 전후
 
@@ -88,7 +94,7 @@ npm run dev
 
 코드·스타일·데이터 수정 후 `npm run cache`를 실행합니다. HTML 자산 URL과 모듈 import를 전체 내용 기반 버전으로 갱신하며 번들링하지 않습니다. 갱신된 참조도 커밋합니다. `npm run cache:check`는 누락을 검사합니다. 데이터에서 직접 참조하는 이미지 교체 시에는 새 파일명을 사용합니다.
 
-모든 자산은 GitHub Pages 하위 경로에서 동작하는 상대 경로입니다. `scripts/serve.mjs`도 동일한 하위 경로를 지원합니다. 빌드 단계나 서비스 워커는 없습니다.
+모든 자산은 GitHub Pages 하위 경로에서 동작하는 상대 경로입니다. `scripts/serve.mjs`도 동일한 하위 경로를 지원합니다. 운영 사이트에는 빌드 단계나 서비스 워커가 없습니다. V8 별도 미리보기용으로만 표식·저장값 분리·자산 버전을 적용하는 정적 패키징 단계를 둡니다.
 
 ## 남은 제약
 

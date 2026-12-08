@@ -1,5 +1,5 @@
-import { cashRefundServices } from '../../data/cash-refunds.js?v=8092c6691aed';
-import { element, externalLink } from './dom.js?v=8092c6691aed';
+import { cashRefundServices } from '../../data/cash-refunds.js?v=7fb3b6ef85e5';
+import { element, externalLink } from './dom.js?v=7fb3b6ef85e5';
 
 export function renderCashRefunds(document, container) {
   const choices = container.querySelector('[data-cash-services]');
@@ -44,7 +44,7 @@ export function renderCashRefunds(document, container) {
       for (const [label, value] of [
         ['위치', item.location], ['운영시간', item.hours + ' (일본 현지 시간)'],
         ['수령 방식', item.staffed ? '무인 키오스크 + 유인 창구' : '무인 키오스크 · 유인 창구 없음'],
-        ['환급 한도', key === 'cashjapan' ? (item.staffed ? '키오스크 10만 엔 / 유인 1인 200만 엔' : '최대 10만 엔 · 초과 수령 불가') : '최대 100만 엔 · 업체별 더 낮은 한도 가능'],
+        ['환급 한도', key === 'cashjapan' ? (item.staffed ? '키오스크 10만 엔 / 유인 1인 최대 200만 엔 · 업체별 상이' : '최대 10만 엔 · 초과 수령 불가') : '최대 100만 엔 · 업체별 더 낮은 한도 가능'],
       ]) grid.append(element(document, 'dt', '', label), element(document, 'dd', '', value));
       result.append(grid);
     }
@@ -74,7 +74,7 @@ export function renderCashRefunds(document, container) {
     const links = element(document, 'div', 'source-list');
     for (const [label, url] of service.sources) links.append(externalLink(document, label, url, 'source-link'));
     detail.append(links);
-    content.append(detail, element(document, 'p', 'notice', '공식 안내 확인: 2026.12.02 · 위치·운영시간은 변경될 수 있어요. 출국 전에 공식 안내를 확인하세요.'));
+    content.append(detail, element(document, 'p', 'notice source-reviewed', `공식 안내 확인: ${service.verifiedAt.replaceAll('-', '.')} · 위치·운영시간은 변경될 수 있어요. 출국 전에 공식 안내를 확인하세요.`));
   }
   for (const [key, service] of Object.entries(cashRefundServices)) {
     const button = element(document, 'button', '', service.name);

@@ -5,14 +5,9 @@ export function initNavigation(document, window, onEnter = () => {}) {
     document
       .querySelectorAll(".page")
       .forEach((node) => node.classList.toggle("on", node === target));
-    document
-      .querySelectorAll(".nav button")
-      .forEach((node) =>
-        node.classList.toggle("active", node.dataset.route === page),
-      );
     if (updateHash) window.location.hash = page === "home" ? "" : page;
-    window.scrollTo({ top: 0, behavior: "instant" });
     onEnter(page);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
   function fromHash() {
     let page;

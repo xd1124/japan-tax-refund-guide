@@ -1,5 +1,5 @@
-import { filterStoreDirectory } from "./search.js?v=8092c6691aed";
-import { externalLink } from "./dom.js?v=8092c6691aed";
+import { filterStoreDirectory } from "./search.js?v=7fb3b6ef85e5";
+import { externalLink } from "./dom.js?v=7fb3b6ef85e5";
 
 export function initStoreFinder(
   document,
@@ -10,8 +10,6 @@ export function initStoreFinder(
 ) {
   const pageSize = 20;
   let visibleCount = pageSize;
-  let currentPage = "home";
-  const panel = document.getElementById("store-finder");
   function appendStoreDetails(main, d) {
     const labels = {
       official: "면세 가능 · 공식 확인",
@@ -56,15 +54,11 @@ export function initStoreFinder(
       region,
       providers,
     );
-    const isHome = currentPage === "home";
-    const shown = matched.slice(0, isHome ? 4 : visibleCount);
+    const shown = matched.slice(0, visibleCount);
     const more = document.getElementById("store-more");
-    more.hidden = !isHome && shown.length >= matched.length;
-    more.textContent = isHome
-      ? "전체 매장 보기"
-      : Math.min(pageSize, matched.length - shown.length) + "개 더 보기";
-    count.textContent = matched.length + "개 검색 결과 · " + shown.length + "개 표시"
-      + (isHome && matched.length > shown.length ? " · 나머지는 전체 매장 보기에서 확인하세요." : "");
+    more.hidden = shown.length >= matched.length;
+    more.textContent = Math.min(pageSize, matched.length - shown.length) + "개 더 보기";
+    count.textContent = matched.length + "개 검색 결과 · " + shown.length + "개 표시";
     result.replaceChildren();
     if (!matched.length) {
       const empty = document.createElement("div");
@@ -130,10 +124,6 @@ export function initStoreFinder(
     });
   }
   document.getElementById("store-more").addEventListener("click", () => {
-    if (currentPage === "home") {
-      navigate("stores");
-      return;
-    }
     visibleCount += pageSize;
     renderStoreSearch();
   });
@@ -148,11 +138,9 @@ export function initStoreFinder(
     .getElementById("store-region")
     ?.addEventListener("change", resetSearch);
   function enter(page) {
-    if (page !== "home" && page !== "stores") return;
-    currentPage = page;
-    document.getElementById(page + "-store-mount").append(panel);
+    if (page !== "stores") return;
     renderStoreSearch();
   }
-  enter("home");
+  renderStoreSearch();
   return { enter };
 }

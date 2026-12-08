@@ -4,9 +4,11 @@ import { boot, memoryStorage } from "./helpers.mjs";
 import { initApp } from "../assets/js/app.js";
 
 const key = "tax-refund-beginner-v2026-11";
-test("첫 방문 자동 안내, 닫기 기록과 메인 다시 보기", () => {
+test("첫 방문 비자동 안내, 수동 열기·닫기 기록과 다시 보기", () => {
   const app = boot();
   const dialog = app.document.getElementById("beginner-dialog");
+  assert(!dialog.open);
+  app.click("#beginner-open");
   assert.equal(dialog.open, true);
   app.click("#beginner-close");
   assert.equal(dialog.open, false);
@@ -18,20 +20,16 @@ test("첫 방문 자동 안내, 닫기 기록과 메인 다시 보기", () => {
   assert.equal(dialog.open, false);
 });
 
-test("다시 보지 않기 저장·재방문·수동 열기 및 설정 해제", () => {
-  const first = boot();
-  first.document.getElementById("beginner-never").checked = true;
-  first.click("#beginner-done");
-  assert.equal(JSON.parse(first.storage.getItem(key)), "never");
-  const next = boot({ storage: first.storage });
-  const dialog = next.document.getElementById("beginner-dialog");
+test("기존 never 저장값 보존·재방문 및 명시적 열기", () => {
+  const storage = memoryStorage({ [key]: JSON.stringify("never") });
+  const app = boot({ storage });
+  const dialog = app.document.getElementById("beginner-dialog");
   assert(!dialog.open);
-  next.click("#beginner-open");
+  assert.equal(app.document.getElementById("beginner-never"), null);
+  app.click("#beginner-open");
   assert.equal(dialog.open, true);
-  assert.equal(next.document.getElementById("beginner-never").checked, true);
-  next.document.getElementById("beginner-never").checked = false;
-  next.click("#beginner-done");
-  assert.equal(JSON.parse(next.storage.getItem(key)), "seen");
+  app.click("#beginner-done");
+  assert.equal(JSON.parse(storage.getItem(key)), "never");
 });
 
 test("직접 해시 진입을 가리지 않고 초기화 리스너 중복 없음", () => {
@@ -53,6 +51,8 @@ test("저장소 차단·손상 시에도 안내와 닫기 정상", () => {
     setItem() { throw new Error("blocked"); },
   }]) {
     const app = boot({ storage });
+    assert(!app.document.getElementById("beginner-dialog").open);
+    app.click("#beginner-open");
     assert.equal(app.document.getElementById("beginner-dialog").open, true);
     assert.doesNotThrow(() => app.click("#beginner-done"));
   }
@@ -67,6 +67,7 @@ for (const [target, page, selector] of [
 ]) {
   test(`초보 안내 ${target} 바로가기와 상단 이동`, () => {
     const app = boot();
+    app.click("#beginner-open");
     app.click(`[data-beginner-target="${target}"]`);
     assert.equal(app.document.getElementById("beginner-dialog").open, false);
     assert.equal(app.document.querySelector(".page.on").id, page);

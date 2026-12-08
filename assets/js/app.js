@@ -1,18 +1,20 @@
-import { stores } from "../../data/stores.js?v=8092c6691aed";
-import { providers } from "../../data/providers.js?v=8092c6691aed";
-import { guideContent } from "../../data/guides.js?v=8092c6691aed";
-import { checklistItems } from "../../data/checklist.js?v=8092c6691aed";
-import { changelogEntries } from "../../data/changelog.js?v=8092c6691aed";
-import { initNavigation } from "./navigation.js?v=8092c6691aed";
-import { initProviders } from "./providers.js?v=8092c6691aed";
-import { initGuides } from "./guides.js?v=8092c6691aed";
-import { initChecklist } from "./checklist.js?v=8092c6691aed";
-import { initCalculator } from "./calculator.js?v=8092c6691aed";
-import { initStoreFinder } from "./stores.js?v=8092c6691aed";
-import { initScrollControls } from "./scroll.js?v=8092c6691aed";
-import { initChangelog } from "./changelog.js?v=8092c6691aed";
+import { stores } from "../../data/stores.js?v=7fb3b6ef85e5";
+import { providers } from "../../data/providers.js?v=7fb3b6ef85e5";
+import { guideContent } from "../../data/guides.js?v=7fb3b6ef85e5";
+import { checklistItems } from "../../data/checklist.js?v=7fb3b6ef85e5";
+import { changelogEntries } from "../../data/changelog.js?v=7fb3b6ef85e5";
+import { initNavigation } from "./navigation.js?v=7fb3b6ef85e5";
+import { initProviders } from "./providers.js?v=7fb3b6ef85e5";
+import { initGuides } from "./guides.js?v=7fb3b6ef85e5";
+import { initChecklist } from "./checklist.js?v=7fb3b6ef85e5";
+import { initCalculator } from "./calculator.js?v=7fb3b6ef85e5";
+import { initStoreFinder } from "./stores.js?v=7fb3b6ef85e5";
+import { initScrollControls } from "./scroll.js?v=7fb3b6ef85e5";
+import { initChangelog } from "./changelog.js?v=7fb3b6ef85e5";
 
-import { initBeginner } from "./beginner.js?v=8092c6691aed";
+import { initBeginner } from "./beginner.js?v=7fb3b6ef85e5";
+import { initHome } from "./home.js?v=7fb3b6ef85e5";
+import { initMenu } from "./menu.js?v=7fb3b6ef85e5";
 
 const initialized = new WeakMap();
 export function initApp(document, window, data = {}) {
@@ -27,10 +29,12 @@ export function initApp(document, window, data = {}) {
     storage,
     fetchRate: (...args) => window.fetch(...args),
   });
-  let storeFinder;
+  let storeFinder, homeView, menuView;
   const navigation = initNavigation(document, window, (page) => {
     if (page === "summary") calculator.refresh();
     storeFinder?.enter(page);
+    menuView?.enter(page);
+    homeView?.enter(page);
   });
   const providerData = data.providers || providers;
   let guideView;
@@ -50,11 +54,16 @@ export function initApp(document, window, data = {}) {
     providerView.select,
   );
   initScrollControls(document, window);
-  initChangelog(document, data.changelogEntries || changelogEntries);
+  const changelogView = initChangelog(document, data.changelogEntries || changelogEntries);
+  const beginnerView = initBeginner(document, window, storage, navigation, guideView);
+  menuView = initMenu(document, window, {
+    updates: changelogView.open,
+    sources: beginnerView.openSources,
+  });
+  homeView = initHome(document, navigation, guideView);
   const app = { navigation, calculator };
   initialized.set(document, app);
   navigation.start();
-  initBeginner(document, window, storage, navigation, guideView);
   return app;
 }
 

@@ -58,7 +58,7 @@ test("전체 앱 초기화·라우팅·상단 로고·이전 다음·해시 복�
   w.location.hash = "#%broken";
   assert.doesNotThrow(() => w.dispatch("hashchange"));
   assert.equal(d.querySelectorAll(".page-actions").length, 3);
-  assert.equal(d.querySelectorAll('#home [data-route="checklist"]').length, 1);
+  assert.equal(d.querySelectorAll('#site-menu [data-route="checklist"]').length, 1);
   assert.equal(d.querySelectorAll("#provider-content .provider-row").length, 5);
   click('[data-tabs="provider"] [data-tab="globalblue"]');
   assert.equal(d.querySelectorAll("#provider-content .provider-row").length, 6);
@@ -75,12 +75,12 @@ test("전체 앱 초기화·라우팅·상단 로고·이전 다음·해시 복�
   click("#changelog-close");
   assert.equal(d.getElementById("changelog-dialog").open, false);
 });
-test("독립 검색 20개씩 표시·고정 미리보기·면세 상태·업체 이동", () => {
+test("독립 검색 20개씩 표시·메인 도구 연결·면세 상태·업체 이동", () => {
   const { document: d, input, click } = boot();
   const count = () => d.querySelectorAll("#store-results .store-item").length;
-  assert.equal(d.querySelectorAll("#home #store-results .store-item").length, 4);
-  assert.equal(d.querySelectorAll("#home input, #home select").length, 2);
-  click("#store-more");
+  assert.equal(d.querySelectorAll("#home #store-results .store-item").length, 0);
+  assert.equal(d.querySelectorAll("#home input, #home select").length, 0);
+  click('.home-tools [data-route="stores"]');
   assert.equal(d.querySelector(".page.on").id, "stores");
   assert.equal(count(), 20);
   for (const expected of [40, 60, 80]) {
@@ -111,7 +111,7 @@ test("독립 검색 20개씩 표시·고정 미리보기·면세 상태·업체 
     d.getElementById("provider-content").textContent.includes("J-TaxRefund"),
   );
 });
-test("체크리스트 메인·상세 동기화, 새 세션 저장 복원, 초기화", () => {
+test("체크리스트 메뉴·상세 동기화, 새 세션 저장 복원, 초기화", () => {
   const storage = memoryStorage();
   let view = boot({ storage });
   const check = view.document.querySelector('[data-check="0"]');
@@ -227,7 +227,7 @@ test("검색 전체 데이터 필터링·추가 지점·빈 결과·해시 복�
   assert.equal(boot({ hash: "#stores" }).document.querySelector(".page.on").id, "stores");
 });
 
-test("지역 필터 후 더 보기·필터 변경 초기화와 작은 데이터 미리보기", () => {
+test("지역 필터 후 더 보기·필터 변경 초기화와 작은 데이터 검색", () => {
   const { document: d, input, click } = boot({ hash: "#stores" });
   input("#store-region", "나고야", "change");
   assert.match(d.getElementById("store-count").textContent, /^21개 검색 결과/);
@@ -238,34 +238,34 @@ test("지역 필터 후 더 보기·필터 변경 초기화와 작은 데이터 
   input("#store-region", "", "change");
   assert.equal(d.querySelectorAll("#store-results .store-item").length, 20);
   for (const size of [0, 2, 5]) {
-    const { document } = boot({ data: { stores: stores.slice(0, size) } });
-    assert.equal(document.querySelectorAll("#home #store-results .store-item").length, Math.min(size, 4));
+    const { document } = boot({ hash: "#stores", data: { stores: stores.slice(0, size) } });
+    assert.equal(document.querySelectorAll("#stores #store-results .store-item").length, size);
   }
 });
 
-test("메인 검색 UI·4개 제한·동일 패널과 검색 조건 왕복 보존", () => {
-  const { document: d, input, click, app } = boot();
+test("메인 도구와 독립 검색의 동일 패널·검색 조건 왕복 보존", () => {
+  const { document: d, input, click } = boot();
   const panel = d.getElementById("store-finder");
+  click('.home-tools [data-route="stores"]');
   input("#store-query", "다이소");
   input("#store-region", "나고야", "change");
-  assert.equal(d.querySelectorAll("#home .store-item").length, 4);
-  assert.match(d.getElementById("store-count").textContent, /6개 검색 결과.*전체 매장 보기/);
-  assert(d.querySelector("#home .store-provider"));
-  assert(d.querySelector("#home .store-status"));
-  assert(d.querySelector("#home .store-result-links a"));
-  click("#store-more");
-  assert.equal(d.querySelector(".page.on").id, "stores");
   assert.equal(d.querySelectorAll("#stores .store-item").length, 6);
+  assert.match(d.getElementById("store-count").textContent, /6개 검색 결과/);
+  assert(d.querySelector("#stores .store-provider"));
+  assert(d.querySelector("#stores .store-status"));
+  assert(d.querySelector("#stores .store-result-links a"));
+  click('.logo-home');
+  assert.equal(d.querySelector(".page.on").id, "home");
+  assert.equal(d.querySelectorAll("#home .store-item").length, 0);
+  click('.home-tools [data-route="stores"]');
   assert.equal(d.querySelector("#stores #store-finder"), panel);
-  click('#stores [data-route="home"]');
   assert.equal(d.getElementById("store-query").value, "다이소");
   assert.equal(d.getElementById("store-region").value, "나고야");
-  assert.equal(d.querySelectorAll("#home .store-item").length, 4);
+  assert.equal(d.querySelectorAll("#stores .store-item").length, 6);
   assert.equal(d.querySelectorAll("#store-query").length, 1);
-
   input("#store-query", "없음zzzz9999");
-  assert(d.querySelector("#home .store-empty"));
-  assert.equal(d.getElementById("store-more").hidden, false);
+  assert(d.querySelector("#stores .store-empty"));
+  assert.equal(d.getElementById("store-more").hidden, true);
 });
 
 

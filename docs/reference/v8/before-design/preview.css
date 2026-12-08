@@ -1,0 +1,95 @@
+/* Design proposal only: every rule is scoped to the travel preparation page. */
+main.wrap:has(> #before.on) { padding: 16px var(--page-gutter) 48px; }
+#before {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 0 0 24px;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#before h1, #before h2, #before h3, #before p { margin: 0; }
+#before h1, #before h2, #before h3 { color: var(--color-text); letter-spacing: -.025em; }
+#before h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+#before h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+#before h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+#before p { color: var(--color-text); }
+#before button, #before a, #before summary { -webkit-tap-highlight-color: transparent; }
+#before button:focus-visible, #before a:focus-visible, #before summary:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
+#before .before-breadcrumb { display: flex; align-items: center; gap: 12px; color: var(--color-muted); font-size: var(--text-small); }
+#before .before-breadcrumb button { min-width: 48px; min-height: 48px; padding: 8px 0; text-align: left; border: 0; background: none; color: var(--color-brand); }
+#before .before-breadcrumb button:hover { text-decoration: underline; }
+#before .before-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px 32px; }
+#before .before-lead { margin-top: 16px; font-size: 1.125rem; line-height: 1.6; }
+#before .before-passport { width: 64px; height: 80px; color: var(--color-brand); stroke-width: 1.6; transform: rotate(6deg); }
+#before .before-essentials { padding-block: 24px 16px; border-top: 1px solid var(--color-divider); }
+#before .before-prep-list { padding: 0; margin: 24px 0 0; list-style: none; display: grid; gap: 24px; }
+#before .before-prep-list li { display: flex; align-items: flex-start; gap: 16px; }
+#before .before-prep-list .v8-icon { color: var(--color-brand); margin-top: 1px; }
+#before .before-prep-list p { margin-top: 4px; color: var(--color-muted); }
+#before .before-text-link { display: inline-flex; gap: 8px; align-items: center; min-height: 48px; margin: 12px 0 0 40px; padding: 8px 0; border: 0; background: none; font-size: var(--text-small); color: var(--color-brand); text-align: left; }
+#before .before-text-link .v8-icon { width: 16px; height: 16px; }
+#before .before-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+#before .before-refund-note { padding: 16px 20px; margin-top: 8px; border-left: 3px solid var(--color-brand); background: var(--color-surface-soft); }
+#before .before-refund-note strong { font-size: 1rem; font-weight: 600; }
+#before .before-refund-note p { margin-top: 4px; font-size: var(--text-small); color: var(--color-muted); }
+#before .before-qr { margin-top: 48px; }
+#before .before-section-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+#before .before-optional { padding: 2px 8px; border-radius: 4px; background: var(--color-surface-soft); color: var(--color-brand); font-size: var(--text-caption); }
+#before .before-qr-answer { margin-top: 12px; }
+#before .before-qr-answer strong { font-weight: 600; }
+#before .before-timing { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; font-size: var(--text-small); color: var(--color-attention); }
+#before .before-timing .v8-icon { width: 20px; height: 20px; margin-top: 2px; }
+#before .before-timing strong { font-weight: 600; }
+#before .before-qr-details { margin-top: 24px; border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); }
+#before .before-qr-details summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; color: var(--color-brand); font-weight: 600; cursor: pointer; list-style: none; }
+#before .before-qr-details summary::-webkit-details-marker { display: none; }
+#before .before-qr-details summary:hover { background: var(--color-surface-soft); }
+#before .before-qr-details summary .v8-icon { width: 20px; height: 20px; }
+#before .before-qr-details[open] summary .v8-icon { transform: rotate(180deg); }
+#before .before-qr-content { padding: 8px 0 20px; }
+#before .before-qr-steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 24px; }
+#before .before-qr-steps li { display: flex; align-items: flex-start; gap: 12px; }
+#before .before-step-number { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid var(--color-brand); border-radius: 8px; color: var(--color-brand); font-size: var(--text-small); font-weight: 600; }
+#before .before-step-time { color: var(--color-muted); font-size: var(--text-caption); }
+#before .before-qr-steps h3 { margin-top: 4px; }
+#before .before-qr-steps p { margin-top: 4px; }
+#before .before-qr-content > p + p { margin-top: 16px; }
+#before .before-external { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: var(--color-brand); text-decoration: none; }
+#before .before-external .v8-icon { width: 16px; height: 16px; }
+#before .before-manual { margin-top: 16px; font-size: var(--text-small); text-decoration: underline; text-underline-offset: 4px; }
+#before .before-vjw { margin-top: 20px; padding: 12px 16px; border: 1px solid var(--color-brand); border-radius: 8px; font-weight: 600; }
+#before .before-vjw:hover { background: var(--color-surface-soft); }
+#before .before-vjw:active { background: var(--color-divider); }
+#before .before-small { color: var(--color-muted); font-size: var(--text-small); line-height: 1.7; }
+#before .before-qr-distinction { margin-top: 16px; }
+#before .before-planning { margin-top: 48px; }
+#before .before-links { margin-top: 16px; border-top: 1px solid var(--color-divider); }
+#before .before-link-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--color-divider); border-radius: 0; background: none; text-align: left; color: var(--color-text); }
+#before .before-link-row > span { flex: 1; min-width: 0; }
+#before .before-link-row strong { display: block; font-size: 1rem; font-weight: 600; }
+#before .before-link-row small { display: block; margin-top: 4px; font-size: var(--text-small); color: var(--color-muted); }
+#before .before-link-row > .v8-icon { color: var(--color-brand); }
+#before .before-link-row > .v8-icon:last-child { width: 16px; height: 16px; }
+#before .before-link-row:hover { background: var(--color-surface-soft); }
+#before .before-link-row:active { background: var(--color-divider); }
+#before .before-next { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 32px; }
+#before .before-next > span { color: var(--color-muted); font-size: var(--text-small); }
+#before .before-next .v8-button { justify-content: space-between; }
+#before .before-next .v8-button:hover { filter: brightness(1.08); }
+#before .before-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 900px) {
+  #before { padding-top: 16px; }
+  #before .before-intro { padding-block: 24px 40px; }
+  #before h1 { font-size: 2rem; }
+  #before .before-lead { font-size: 1.25rem; }
+  #before .before-passport { width: 80px; height: 100px; }
+  #before .before-prep-list { grid-template-columns: 1fr 1fr; gap: 32px; }
+  #before .before-next { align-items: flex-start; }
+  #before .before-next .v8-button { min-width: 280px; gap: 32px; }
+}
+@media (max-width: 359px) {
+  #before .before-intro { gap: 12px; }
+  #before .before-passport { width: 40px; height: 50px; }
+}

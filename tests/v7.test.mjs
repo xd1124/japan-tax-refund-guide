@@ -2,14 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { boot } from "./helpers.mjs";
 
-test("여행 카드 3개와 제목 옆 매장 검색 연결, 기존 미리보기 보존", () => {
+test("V8에서 중복 여행 카드·미리보기 없이 실제 검색 기능 연결", () => {
   const { document: d, click } = boot({ hash: "#home" });
-  const cards = [...d.querySelectorAll(".travel-flow > .card")];
-  assert.deepEqual(cards.map(el => el.dataset.route), ["before", "afterbuy", "beforehome"]);
-  assert.equal(d.querySelectorAll("#home .store-item").length, 4);
-  click('.dashboard-section-heading [data-route="stores"]');
+  assert.equal(d.querySelectorAll("#home .travel-flow, #home .store-item, #home .support-tools").length, 0);
+  click('.home-tools [data-route="stores"]');
   assert.equal(d.querySelector(".page.on").id, "stores");
   assert.match(d.getElementById("store-count").textContent, /80개/);
+  assert.equal(d.querySelectorAll("#stores .store-item").length, 20);
 });
 
 test("면세 기준을 먼저 제공하고 합산·예외·등록 바로가기 보존", () => {
