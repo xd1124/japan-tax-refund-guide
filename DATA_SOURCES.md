@@ -140,3 +140,59 @@
 | 일본 국회, 제217회 참의원 재정금융위원회 제2호(2025-03-13) — https://kokkai.ndl.go.jp/simple/detail?minId=121714370X00220250313 | 회의록 페이지 접근과 회의명·일자 확인. 검색에 잡힌 본문에는 면세제도 악용 사례의 조사·부적정 면세 판매 시정 설명이 있다. | 개별 발언 텍스트 URL은 확인 도구에서 접근 오류가 났다. 이번 검토에서 ‘재판매 방지를 위한 개정’이라는 특정 발언의 문맥·발언번호까지 확정하지 못했으므로 사용자 설명의 직접 근거로 채택하지 않는다. 해당 설명은 위 재무성·관광청 자료로 입증한다. |
 
 화면 출처는 ‘일본 재무성·국세청·관광청 공식 안내 기준’으로 간결하게 표시한다. QR 방식 세 사례는 기존 매장 안내 사례를 보존한 것이며, 위 세제 자료가 모든 매장의 QR 발급을 보장한다고 해석하지 않는다. Visit Japan Web 면세 구매용 QR과 환급 신청용 QR의 용도 구분을 유지한다.
+
+## 제도·환급 안내 공식 재검증 — 2026-12-09
+
+사용자가 제도 변경 안내와 PIE VAT 등 환급업체 정보를 실제로 재확인한 뒤 확인일을 갱신하도록 요청했다. **Asia/Seoul 기준 2026-12-09**에 공식 HTTPS 자료를 열어 검토했다. 기존 메인 개선 때의 정보 변경 금지와 별개로, 이번 요청에 따른 공식 정보 보완이다. 코드 수정일·배포일을 확인일로 사용하지 않았다.
+
+총 37개 공식 URL의 HTTP 200 응답을 확보했다. 응답 성공과 본문 검증은 구분한다. HTML 본문, PDF 원문, 공식 앱이 불러오는 공개 번들을 검토했으며 검색 발췌나 과거 기록만으로 새 확인일을 부여하지 않았다. 요청 URL·최종 URL·응답 해시·검토 제한은 Git 내부의 `docs/data-reviews/2026-12-09/requests.json`에 보존한다. 외부 원문 전체와 개인정보·로그인 자료는 저장소에 넣지 않는다.
+
+### 제도 및 정부 안내
+
+| 공식 자료 | 이번에 확인한 범위 |
+| --- | --- |
+| [국세청 리펀드 방식 안내](https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm), [공식 리플릿](https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/pdf/0025003-110_01.pdf) | 2026-11-01 전환, 세금 포함 결제 후 반출 확인·환급, 구매 다음 날부터 계산한 90일, 같은 구매기록 물품의 전부 소지, 소모품 상한·특수 포장 폐지. |
+| [관광청 여행자 안내](https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html), [사업자 FAQ](https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00024.html), [세관 안내](https://www.customs.go.jp/kaigairyoko/taxrefund.htm) | 같은 날·같은 매장 세전 5,000엔, 공동 면세 카운터 하한 합산 특례, 짐을 부치기 전 확인, GREEN/RED, 소모품 소비 금지, 최종 출국 공항에서 수속. |
+| [관광청 한국어 PDF](https://www.mlit.go.jp/kankocho/tax-free/content/001991776.pdf) | 이미지형 PDF 2쪽을 렌더링해 실제 확인. 기존 비교표·환급 흐름·90일·물품 소지·소모품 주의·7개 공항의 VJW 전용 무선LAN 조건과 일치. |
+| [국세청 온라인 수속 한국어 FAQ](https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/faqkor.htm) | 구매기록 기호와 수속 결과의 구분, Completed/Not Completed/Not approved or expired, 미완료 시 환급 불가. |
+| [재무성 개정 설명](https://www.mof.go.jp/tax_policy/publication/brochure/zeisei2025/03.html) | 국내 부정 유통 대응, 여행자 편의·매장 부담 경감이라는 개정 배경. |
+| [디지털청 VJW 한국어 사용법](https://services.digital.go.jp/ko/visit-japan-web/guide/) | 면세 쇼핑 QR의 여권·상륙허가 도장 등록, 지원 매장 사용, 스크린샷 불가, 출국 온라인 세관 확인과의 구분. 미승인 여행 전 시안은 적용하지 않음. |
+
+메인과 초보자 가이드의 **제도 안내 확인일만 2026.12.09로 갱신**한다. 기존 지점별 매장 정보의 확인일을 전체 최신 날짜로 바꾸지 않는다. 공식 자료의 시행일·발행일도 유지한다.
+
+### 환급업체별 확인 및 실제 변경
+
+| 업체 | 공식 출처와 재확인 결과 | 반영·제한 |
+| --- | --- | --- |
+| J-TaxRefund | [공식 FAQ](https://j-taxrefund.com/faqs)의 연결 앱 번들 `index-6KqkZexb.js` 한국어 FAQ에서 구매 다음 날부터 180일 이내 계정·여권 본인확인·환급 수단 등록, 수단별 몇 주~2개월 확인. [등록 절차](https://j-taxfree.jp/tax-free/refund/?OpBrower=1)도 대조. [유니클로](https://www.uniqlo.com/jp/ja/special-feature/tax-free)에서 J&J/J-TaxRefund와 환급액의 약10% 공제 확인. | 기존 기한·지급 기간 유지, 검토일·범위 표시. 다른 지점·브랜드의 수수료와 제휴까지 재확인한 것으로 표시하지 않음. |
+| JPrefund | [구매자 공식 앱](https://jprefund.com/landing)의 연결 번들 `index-C3dhItTl.js` 한국어 FAQ/안내에서 200일·귀국 후 신청, 매장 준비 1개월 이상 가능, 송금 후 계좌1~5영업일·지갑수분~24시간·카드수일~1개월 이상 및 약8주 가능 확인. 공항 현금은 1회 여행 합계10만 엔, 지원 구매 건·준비 완료 필요. | 이전 사용자 화면 근거를 이번 공개 공식 번들 검토로 보강. 신청 기한 링크를 판매점 약관에서 구매자 공식 앱으로 수정. 공항 현금 한도 명시. 거래별 인증·실제 송금 성공을 검사한 것은 아님. |
+| OceanRefund | [지급 기간](https://support.ocean.inc/hc/en-us/articles/5764433574302-How-long-does-it-take-to-receive-my-refund-after-customs-confirmation), [180일 출금 기한](https://support.ocean.inc/hc/en-us/articles/5764374455198-Is-there-a-deadline-to-withdraw-my-refund), [상태](https://support.ocean.inc/hc/en-us/articles/5764417216286-What-does-each-refund-status-in-my-Ocean-account-mean), [수수료](https://support.ocean.inc/hc/en-us/articles/5764425049502-Are-there-any-fees-for-refunds), [등록 안내](https://support.ocean.inc/hc/en-us/articles/5764409055006-When-should-I-register-my-refund-method-Can-I-add-or-change-it-after-leaving-Japan) 본문 확인. | **지급 기간 미확인 → 신청·세관 확인 및 지갑 출금 신청 후 약2~4주**로 수정. 처리 수수료 세전 약1~3%, 해당 구매 건 수수료 면제 표시·수령 수단별 별도 출금비용 안내 추가. 신청 화면 우선·180일·상태 구분 유지. 과거 실제 금액 사례는 그대로 보존. |
+| PIE VAT | 아래 일본 전용 FAQ·공지·약관을 각각 확인. | **출금 수수료 상한0.32% → 0.36%** 수정. 구매 당일 및 개별 매장 퇴점 전 수속을 명확히 함. 지연 공지 게시일과 이번 확인일 구분. |
+| Global Blue | [공식 일반 도움말](https://mcc.globalblue.com/helpCenter)과 Cash Japan 공식 제휴 목록 확인. 기존 일본 제도 발표 URL은 HTTP200이지만 앱 셸만 확보해 본문 재검증 미완료. | 일반 카드2~5일/3~5일·우편21일 등을 일본 신제도에 전용하지 않음. **일본 공통 신청 기한·지급 기간 미확인 유지**. 2026.12.09는 일반 자료의 검토일로만 표시. |
+
+동적 앱은 HTML 셸의 HTTP200만으로 검증 완료 처리하지 않았다. 공식 페이지가 직접 참조하는 동일 공식 도메인의 공개 배포 파일을 HTTPS로 받아 한국어 FAQ와 화면 문구를 확인했다. 로그인·여권 입력·환급 신청 등 실제 거래는 실행하지 않았다.
+
+### PIE VAT 누락 방지 확인
+
+- [일본 수수료 FAQ](https://help.pievat.com/en/articles/17765315-what-fees-apply-when-using-pie-vat-in-japan): 서비스 수수료는 **세전 구매금액1.5~3.0%**, 출금 수수료는 **세전 구매금액0.28~0.36%**. 11,000엔(세전10,000엔) 예시는 환급822~664엔이다. 원문 계산 기준과 상한 변경을 업체 상세·보존 fixture에 함께 반영한다. 계산기의 사용자 입력 공식은 변경하지 않는다.
+- [신청 기한 FAQ](https://help.pievat.com/en/articles/10599489-is-there-a-time-limit-for-submitting-a-tax-free-application): 구매 당일 수속, 개별 제휴 매장은 퇴점 전, 면세 카운터는 당일 방문. 출국 시 세관 확인도 별도로 필요하다.
+- [지급 기간 FAQ](https://help.pievat.com/en/articles/17765389-how-long-does-it-take-to-receive-my-refund): 출금 신청 후 **통상15영업일**. 현재 지연을 함께 안내한다. [일반 등록 순서](https://pievat.com/ko/tourists/japan/process-for-shopping)의 1개월 문구를 지급 보장이나 추가 기간으로 사용하지 않는다.
+- [공지 목록](https://help.pievat.com/en/collections/19788665-announcements-from-pie-vat)은 이번 열람 시 1개 공지를 표시하며 [2026.11.17 지연 공지](https://help.pievat.com/en/articles/17700067-important-notice-regarding-withdrawal-delays-updated-on-nov-17-2026)로 연결된다. 출금 신청일 기준 10/16~31 →11월 중순~말, 11/1~15 →12월 초~중순, 11/15~30 →12월 중순~말. 원문의 11/15 중복을 임의로16일로 수정하지 않는다. **12월 신청분 예상 일정은 해당 공지에 없다.** 예상일 경과를 실제 지급 완료로 표현하지 않는다.
+- [일본 이용자 약관](https://pievat.com/ko/terms-and-conditions)의 ‘還付金残高’: 18개월 동안 출금·환급금 적립이 모두 없으면 잔액 소멸 가능. 구매일·출국일 기준 고정 마감으로 해석하지 않는다. 2024년 약관의 일반 처리비3~5%를 일본 전용 FAQ의 세전0.28~0.36%와 합산하거나 같은 기준의 수치로 비교하지 않는다.
+- 공지 게시일은 **2026.11.17 유지**, 본문 확인일은 **2026.12.09**. 과거 여행자 후기의 작성일·경험·완료 여부는 갱신하지 않는다.
+
+### 공항 현금 수령
+
+- [Cash Japan 위치·운영시간](https://www.cashjapan.com/get-your-refund/), [한국어 약관](https://www.cashjapan.com/ko/terms-and-conditions/): 기존6공항10터미널의 층·시간·유인 여부, 제휴3업체, 지정 환급액10% 및 50엔 단위 반올림 확인. 무인10만 엔·유인최대200만 엔은 **업체별 조건이 다름**을 명시하고 JPrefund의 더 낮은 한도와 혼동하지 않도록 수정.
+- [Self Tax Refund](https://www.glory.co.jp/selftaxrefund/en/), [일본어 약관](https://www.glory.co.jp/files/user/selftaxrefund/pdf/STRterms_JP_20261101.pdf), [영문 약관](https://www.glory.co.jp/files/user/selftaxrefund/pdf/STRterms_EN_20261101.pdf): 기존3공항5터미널의 위치·시간,6개 지원 업체, 최소100엔·최대100만 엔,100엔 미만 버림 확인. 일본어 원문 제7조의 **세전 구매가격1.1% 또는 지정 방식**을 영문과 교차 확인. 이전 일본어 검색 추출의11%를 사용하지 않음.
+- 두 서비스의 데이터 `verifiedAt`을2026-12-09로 갱신하고 화면의 하드코딩 날짜를 제거했다. 공항 운영시간은 현장 확인이 아니며 변경될 수 있다.
+
+### 유지한 범위와 미확인 사항
+
+- 80개 매장 데이터·지점별 확인일·환급업체 연결·여행자 후기·브라우저 저장 키·계산식·기존 라우팅은 그대로 유지한다. 지점 전체 재검증·현장 확인을 완료했다고 표시하지 않는다.
+- Global Blue 일본 공통 지급 기간, 개별 구매 건의 수수료·승인·입금, 실제 여행자 테스트는 미확인이다.
+- 이번 갱신은 개발 브랜치와 별도 V8 미리보기에서 검토한다. main 병합·기존 운영 배포를 실행한 것으로 기록하지 않는다.
+
+### 이번 변경 검증
+
+전체 자동 테스트57개(실패·건너뜀0), JS/MJS38개 문법 검사, 캐시 검사(`46645d94895d`), `git diff --check` 통과. Chromium320·360·390·430·1440px에서 메인/초보자 확인일, 업체 상세 수수료·기간, PIE 공지 게시일/확인일, 현금 서비스별 확인일을 확인했고 가로 넘침·JavaScript 오류는 없었다. 화면 검사의 환율 응답은 격리용 모의값이며 실제 환율 재검증 결과로 취급하지 않는다. 5개 업체 후기 배열·매장80개·기존 가이드/체크리스트·이미지·스타일·저장 모듈과 계산 로직의 보존을 추가 비교했다. 실제 여행자 과업 테스트는 미실시다.

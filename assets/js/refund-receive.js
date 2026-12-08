@@ -1,6 +1,6 @@
-import { refundSummaries, pieDelayNotice } from '../../data/refund-details.js?v=753255a256dd';
-import { element, externalLink } from './dom.js?v=753255a256dd';
-import { renderCashRefunds } from './cash-refunds.js?v=753255a256dd';
+import { refundSummaries, pieDelayNotice } from '../../data/refund-details.js?v=46645d94895d';
+import { element, externalLink } from './dom.js?v=46645d94895d';
+import { renderCashRefunds } from './cash-refunds.js?v=46645d94895d';
 
 export function renderRefundReceive(document, panel, providers, openRegistration) {
   const section = element(document, 'div', 'refund-receive');
@@ -22,12 +22,13 @@ export function renderRefundReceive(document, panel, providers, openRegistration
     const row = element(document, 'div', 'refund-company');
     row.append(element(document, 'h4', '', providers[key].name), element(document, 'p', '', data.officialTiming));
     if (data.timingNote) row.append(element(document, 'p', 'notice', data.timingNote));
+    if (data.reviewedAt) row.append(element(document, 'p', 'notice source-reviewed', `공식 자료 검토: ${data.reviewedAt.replaceAll('-', '.')} · ${data.reviewScope}`));
     if (key === 'globalblue') row.append(externalLink(document, '내 거래 진행 상태 확인', 'https://mcc.globalblue.com/searchTransaction', 'source-link'));
     else if (data.source) row.append(externalLink(document, data.source[0], data.source[1], 'source-link'));
     official.append(row);
   }
   const notice = disclosure('PIE VAT 지급 지연 공지 · ' + pieDelayNotice.publishedAt);
-  notice.append(element(document, 'p', '', pieDelayNotice.text), element(document, 'p', 'notice', pieDelayNotice.note),
+  notice.append(element(document, 'p', '', pieDelayNotice.text), element(document, 'p', 'notice', `${pieDelayNotice.verifiedAt.replaceAll('-', '.')} 확인 · ${pieDelayNotice.note}`),
     externalLink(document, '최신 지급 지연 공지 확인', pieDelayNotice.url, 'source-link'));
 
   section.append(element(document, 'h3', '', '따로 돈 받기를 신청해야 하나요?'),
@@ -42,6 +43,7 @@ export function renderRefundReceive(document, panel, providers, openRegistration
       p.append(element(document, 'b', '', label + ' · '), document.createTextNode(value));
       row.append(p);
     }
+    if (data.reviewedAt) row.append(element(document, 'p', 'notice source-reviewed', `공식 자료 검토: ${data.reviewedAt.replaceAll('-', '.')} · ${data.reviewScope}`));
     deadlines.append(row);
   }
   deadlines.append(element(document, 'p', 'notice', '구매일부터 90일 이내 출국 시 세관 확인은 별도 절차입니다. 신청·출금 기한이 길어도 세관 확인을 귀국 후로 미룰 수는 없어요.'));

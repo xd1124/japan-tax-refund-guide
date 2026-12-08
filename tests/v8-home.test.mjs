@@ -79,7 +79,7 @@ test("제도 확인일 범위와 가이드 본문·공식 출처 보존", () => 
   const verified = d.querySelector('.home-verified');
   assert.match(verified.textContent, /제도 변경 안내 확인/);
   assert.match(verified.textContent, /항목별로 달라요/);
-  assert.equal(verified.querySelector('time').getAttribute('datetime'), '2026-12-03');
+  assert.equal(verified.querySelector('time').getAttribute('datetime'), '2026-12-09');
   assert(!d.getElementById('beginner-dialog').open);
   click('#beginner-open');
   assert.equal(d.querySelectorAll('.beginner-flow li').length, 4);

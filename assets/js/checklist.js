@@ -1,5 +1,5 @@
-import { element } from "./dom.js?v=753255a256dd";
-import { readSaved, writeSaved, removeSaved } from "./storage.js?v=753255a256dd";
+import { element } from "./dom.js?v=46645d94895d";
+import { readSaved, writeSaved, removeSaved } from "./storage.js?v=46645d94895d";
 export const CHECKLIST_KEY = "japan-refund-dashboard-checks-v2";
 
 export function initChecklist(document, storage, items) {

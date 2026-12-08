@@ -1,5 +1,5 @@
-import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=753255a256dd";
-import { element, externalLink, animatePanel } from "./dom.js?v=753255a256dd";
+import { refundDetails, refundSummaries } from "../../data/refund-details.js?v=46645d94895d";
+import { element, externalLink, animatePanel } from "./dom.js?v=46645d94895d";
 
 export function initProviders(document, providers, onRegistrationChange = () => {}, openReceive = () => {}) {
   const profileTabs = document.querySelector('[data-tabs="provider"]');
@@ -32,6 +32,8 @@ export function initProviders(document, providers, onRegistrationChange = () => 
       element(document, "b", "", "정보 검증 상태"),
       element(document, "p", "", data.verified),
     );
+    const review = refundSummaries[key];
+    if (review?.reviewedAt) verification.append(element(document, "p", "notice source-reviewed", `공식 자료 검토: ${review.reviewedAt.replaceAll('-', '.')} · ${review.reviewScope}`));
     const links = element(document, "div", "source-list");
     for (const [label, url] of data.sources)
       links.append(externalLink(document, label + " ↗", url, "source-link"));
@@ -106,7 +108,8 @@ export function initProviders(document, providers, onRegistrationChange = () => 
     const summary = refundSummaries[key];
     const deadline = element(document, "p", "notice", "언제까지 환급 신청을 해야 하나요? · " + (summary?.apply || "구매 건별 공식 안내 확인"));
     panel.append(deadline);
-    if (refundDetails[key]?.source && ["jtax", "jprefund"].includes(key)) {
+    if (summary?.reviewedAt) panel.append(element(document, "p", "notice source-reviewed", `공식 자료 검토: ${summary.reviewedAt.replaceAll('-', '.')} · ${summary.reviewScope}`));
+    if (refundDetails[key]?.source) {
       const [label, url] = refundDetails[key].source;
       panel.append(externalLink(document, label + " ↗", url, "source-link"));
     }
