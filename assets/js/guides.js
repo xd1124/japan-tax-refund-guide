@@ -1,5 +1,5 @@
-import { renderRefundReceive } from './refund-receive.js?v=1abee918306a';
-import { element, animatePanel } from "./dom.js?v=1abee918306a";
+import { renderRefundReceive } from './refund-receive.js?v=753255a256dd';
+import { element, animatePanel } from "./dom.js?v=753255a256dd";
 
 export function initGuides(document, content, providers, openRegistration = () => {}) {
   const panel = document.getElementById("beforehome-content");

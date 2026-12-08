@@ -1,4 +1,4 @@
-import { readSaved, writeSaved } from './storage.js?v=1abee918306a';
+import { readSaved, writeSaved } from './storage.js?v=753255a256dd';
 export function initBeginner(document, window, storage, navigation, guideView) {
   const dialog = document.getElementById('beginner-dialog');
   const opener = document.getElementById('beginner-open');

@@ -2,19 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { boot } from "./helpers.mjs";
 
-test("두 도구·다섯 상황이 기존 화면의 정확한 하위 상태로 반복 이동", () => {
+test("두 도구·세 단계 카드·환급금 확인이 기존 화면의 정확한 하위 상태로 반복 이동", () => {
   const { document: d, click } = boot();
   const cases = [
     ['.home-tools [data-route="summary"]', 'summary'],
     ['.home-tools [data-route="stores"]', 'stores'],
-    ['.home-task[data-route="before"]', 'before'],
-    ['[data-guide-view="registration"]', 'afterbuy', '#shopping-after'],
+    ['.home-stage[data-route="before"]', 'before'],
     ['[data-guide-view="shopping"]', 'afterbuy', '#shopping-before'],
     ['[data-guide-view="receive"]', 'beforehome', '[data-tab="receive"].active'],
     ['[data-guide-view="airport"]', 'beforehome', '[data-tab="airport"].active'],
   ];
   assert.equal(d.querySelectorAll('.home-tools button').length, 2);
-  assert.equal(d.querySelectorAll('.home-task').length, 5);
+  assert.equal(d.querySelectorAll('.home-stage').length, 3);
+  assert.equal(d.querySelectorAll('.home-refund').length, 1);
   for (let repeat = 0; repeat < 2; repeat++) {
     for (const [trigger, page, visible] of cases) {
       click('.logo-home');
@@ -26,6 +26,21 @@ test("두 도구·다섯 상황이 기존 화면의 정확한 하위 상태로 �
       }
     }
   }
+});
+
+test("쇼핑 카드에서 구매 조건과 QR 등록 모두 접근하고 재진입하면 구매 조건을 표시", () => {
+  const { document: d, click } = boot();
+  click('.home-stage[data-guide-view="shopping"]');
+  assert.equal(d.getElementById('shopping-before').hidden, false);
+  click('#shopping-stage-tabs [data-shopping-stage="after"]');
+  assert.equal(d.getElementById('shopping-after').hidden, false);
+  assert.match(d.getElementById('shopping-after').textContent, /등록/);
+  click('.logo-home');
+  click('.home-stage[data-guide-view="shopping"]');
+  assert.equal(d.getElementById('shopping-before').hidden, false);
+  assert.equal(d.getElementById('shopping-after').hidden, true);
+  click('#shopping-registration-open');
+  assert.equal(d.getElementById('shopping-after').hidden, false);
 });
 
 test("모달 메뉴의 모든 기존 목적지와 업데이트 접근, 선택 시 닫힘", () => {

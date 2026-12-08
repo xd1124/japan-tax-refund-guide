@@ -5,8 +5,24 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildPreview } from '../scripts/build-v8-preview.mjs';
+import { boot, memoryStorage } from './helpers.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
+
+test('운영 앱에는 미리보기 표식·검색 제외·저장 접두사가 없고 기존 체크 상태를 복원', () => {
+  const sourceFiles = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry =>
+    entry.isDirectory() ? sourceFiles(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
+  for (const file of [path.join(root, 'index.html'), ...sourceFiles(path.join(root, 'assets')), ...sourceFiles(path.join(root, 'data'))].filter(file => /\.(html|js|css)$/.test(file))) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /V8 Preview|noindex|v8-preview:/i, file);
+  }
+  const { document, storage } = boot({ storage: memoryStorage({ 'japan-refund-dashboard-checks-v2': JSON.stringify({ 0: true }) }) });
+  assert.equal(document.querySelector('#checks input').checked, true);
+  assert.equal(storage.getItem('japan-refund-dashboard-checks-v2'), '{"0":true}');
+  const config = fs.readFileSync(path.join(root, '_config.yml'), 'utf8');
+  for (const directory of ['docs', 'scripts', 'tests', 'node_modules', 'dist'])
+    assert.match(config, new RegExp(`^  - ${directory}$`, 'm'));
+  assert.equal(fs.existsSync(path.join(root, '.nojekyll')), false, '운영 Pages가 Jekyll exclude를 적용해야 함');
+});
 
 test('V8 정적 미리보기는 운영 소스·자료를 보존하고 실행 파일·폰트만 포함', t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'v8-build-'));
